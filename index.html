@@ -31,7 +31,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 .demo{display:inline-block;background:var(--card);color:var(--blue2);font-weight:700;font-size:14px;padding:4px 10px;margin-bottom:14px}
 .demo span{font-weight:400;color:var(--mut)}
 main{padding-block:28px 56px}
-.view[hidden]{display:none}
+.view[hidden],nav a[hidden]{display:none}
 .lead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px}
 .lead p{margin:12px 0 0;color:var(--ink);max-width:56ch;font-size:18px}
 .grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:28px;align-items:start}
@@ -162,7 +162,7 @@ code{background:var(--sky);border-radius:6px;padding:1px 6px;font-size:14px}
     <a href="#priser" data-v="priser">Prisoversikt</a>
     <a href="#sammenlign" data-v="sammenlign">Mobilsammenligning</a>
     <a href="#tilbud" data-v="tilbud">Lag tilbud</a>
-    <a href="#admin" data-v="admin">Admin</a>
+    <a href="#admin" data-v="admin" id="nav-admin">Admin</a>
   </nav>
 </div></header>
 
@@ -275,7 +275,8 @@ code{background:var(--sky);border-radius:6px;padding:1px 6px;font-size:14px}
     <section id="a-gh" hidden><h2>Lagre for alle butikker</h2>
       <p class="note" style="margin-top:0">Med en GitHub-nøkkel lagres endringene dine for alle butikker, og selgerne ser dem innen et par minutter. Nøkkelen lagres bare i denne nettleseren. Uten nøkkel lagres endringer bare på denne PC-en.</p>
       <div style="max-width:420px"><label for="gh-tok">GitHub-nøkkel</label><input id="gh-tok" type="password" autocomplete="off" spellcheck="false"></div>
-      <div class="acts"><button class="btn alt sm" id="gh-set" type="button">Lagre nøkkel</button><button class="btn alt sm" id="gh-del" type="button">Fjern nøkkel</button><span class="flash" id="gh-msg" role="status"></span></div></section>
+      <div class="acts"><button class="btn alt sm" id="gh-set" type="button">Lagre nøkkel</button><button class="btn alt sm" id="gh-del" type="button">Fjern nøkkel</button><span class="flash" id="gh-msg" role="status"></span></div>
+      <div class="acts"><button class="btn alt sm" id="adm-lock" type="button">Skjul Admin på denne PC-en</button></div></section>
     <div class="savebar"><button class="btn" id="save" type="button">Lagre endringer</button><button class="btn alt" id="undo" type="button">Angre ulagrede endringer</button><button class="btn alt" id="restore" type="button">Tilbakestill til eksempeldata</button><span class="flash" id="saved" role="status"></span></div>
   </div>
 </div>
@@ -658,9 +659,16 @@ for(const n of[1,2]){
 }
 $("cmpt").addEventListener("click",e=>{const b=e.target.closest("[data-cmpoffer]");if(!b)return;const c=cmp[+b.dataset.cmpoffer];st.phone=c.ph;st.gb=c.gb;location.hash="tilbud";});
 
+// ---------- Admin skjules for selgere (bare på GitHub-kopien) ----------
+const admOpen=()=>!GH||ls("tnbutikken.admin")==="1";
+function showAdmNav(){$("nav-admin").hidden=!admOpen()}
+showAdmNav();
+{let n=0,t=0;document.querySelector(".logo").addEventListener("click",()=>{const now=Date.now();n=now-t<1500?n+1:1;t=now;if(n>=5&&GH&&!admOpen()){ls("tnbutikken.admin","1");showAdmNav();n=0;setTimeout(()=>location.hash="admin",0);}});}
+$("adm-lock").addEventListener("click",()=>{try{localStorage.removeItem("tnbutikken.admin")}catch(e){}showAdmNav();location.hash="priser";});
 const leads={};for(const x of["tilbud","priser","admin","sammenlign"])leads[x]=$("v-"+x).querySelector(".lead");
 function route(){
- const v=["tilbud","priser","admin","sammenlign"].includes(location.hash.slice(1))?location.hash.slice(1):"priser";
+ let v=["tilbud","priser","admin","sammenlign"].includes(location.hash.slice(1))?location.hash.slice(1):"priser";
+ if(v==="admin"&&!admOpen())v="priser";
  $("herobox").replaceChildren(leads[v]);
  for(const x of["tilbud","priser","admin","sammenlign"])$("v-"+x).hidden=x!==v;
  document.querySelectorAll("nav a").forEach(a=>{if(a.dataset.v===v)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
