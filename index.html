@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>TNBUTIKKEN</title>
-<meta name="claude:search" content="TNBUTIKKEN er et internt salgsverktøy for mobilbutikker. Selgeren velger butikk og mobil, beregner pris med innbytte, sammenligner kundens nåværende og nye månedspris og viser kunden alt på skjermen i salgsøyeblikket. En adminside lar salgssjefen endre priser, kampanjer og butikkbonuser. Ligner en prisoversikt og innbyttekalkulator for butikkselgere.">
+<meta name="claude:search" content="TNBUTIKKEN er et internt salgsverktøy for mobilbutikker. Selgeren velger mobil, beregner pris med innbytte, sammenligner kundens nåværende og nye månedspris og viser kunden alt på skjermen i salgsøyeblikket. En adminside lar salgssjefen endre priser, kampanjer og butikkbonuser. Ligner en prisoversikt og innbyttekalkulator for butikkselgere.">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#07072e);--ink:light-dark(#08083a,#eef0ff);--mut:light-dark(#4a4a6a,#b4b6d6);--blue:light-dark(#1a1aff,#7c7cff);--blue2:light-dark(#0000c8,#a3a3ff);--cyan:#19aaf8;--sky:light-dark(#e8fefe,#0c1550);--lav:light-dark(#efeffd,#14145a);--line:light-dark(#dcdcec,#26266a);--card:light-dark(#fff,#0d0d40);--ok:light-dark(#00804a,#5fe0a6)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -159,10 +159,7 @@ code{background:var(--sky);border-radius:6px;padding:1px 6px;font-size:14px}
   <div class="grid">
     <div>
       <div class="step"><h2><span>1</span>Hvilken mobil vil kunden ha?</h2>
-        <div class="row">
-          <div><label for="f-store">Butikk</label><select id="f-store"></select></div>
-          <div><label for="f-phone">Ny mobil</label><select id="f-phone"></select></div>
-        </div>
+        <div><label for="f-phone">Ny mobil</label><select id="f-phone"></select></div>
         <div style="margin-top:14px"><label>Lagring</label><div class="chips" id="f-gb" role="group" aria-label="Lagring"></div></div>
         <p class="note" id="campnote"></p>
       </div>
@@ -204,12 +201,10 @@ code{background:var(--sky);border-radius:6px;padding:1px 6px;font-size:14px}
 
 <!-- PRISOVERSIKT -->
 <div class="view" id="v-priser">
-  <div class="lead"><div><h1>Mobiltelefoner</h1><p>Fullpris og pris per måned for hver lagringsstørrelse. Kampanjer viser hva kunden får med og hvor lenge tilbudet varer.</p></div>
-  <p class="tip"><b>Husk butikkbonus.</b> Den gjelder bare i din butikk og kommer i tillegg til innbyttebonusen når kunden bytter inn en mobil.</p></div>
+  <div class="lead"><div><h1>Mobiltelefoner</h1><p>Fullpris og pris per måned for hver lagringsstørrelse. Kampanjer viser hva kunden får med og hvor lenge tilbudet varer.</p></div></div>
   <div class="tools">
     <div class="srch"><label for="q">Søk etter modell</label><input id="q" type="search" placeholder="For eksempel iPhone 17 eller Galaxy S26"></div>
     <div><label>Nedbetaling</label><div class="chips" id="p-split" role="group" aria-label="Nedbetalingstid"></div></div>
-    <div><label for="p-store">Din butikk</label><select id="p-store"></select></div>
     <div class="cnt" id="p-cnt"></div>
   </div>
   <div class="pl">
@@ -222,7 +217,7 @@ code{background:var(--sky);border-radius:6px;padding:1px 6px;font-size:14px}
 
 <!-- ADMIN -->
 <div class="view" id="v-admin" hidden>
-  <div class="lead"><div><h1>Admin</h1><p>Endre butikkbonus, priser, kampanjer og abonnement. Trykk Lagre endringer, så bruker alle beregninger de nye tallene.</p></div></div>
+  <div class="lead"><div><h1>Admin</h1><p>Endre priser, innbyttebonus, kampanjer og abonnement. Alt gjelder likt i alle butikker. Trykk Lagre endringer, så bruker alle beregninger de nye tallene.</p></div></div>
   <div class="adm">
     <section id="imp"><h2>Importer prisfil</h2>
       <p class="note" style="margin-top:0">Last opp prisfilen du får på e-post (Excel eller CSV), eller lim inn rader du har kopiert fra Excel. Du ser alle endringer før noe blir lagret.</p>
@@ -232,8 +227,6 @@ code{background:var(--sky);border-radius:6px;padding:1px 6px;font-size:14px}
       <div id="i-map"></div>
       <div id="i-prev"></div>
     </section>
-    <section><h2>Butikker og butikkbonus</h2><p class="note" style="margin-top:0">Butikkbonusen er en ekstra innbyttebonus som bare gjelder i den butikken. Den trekkes fra mobilprisen når kunden leverer inn en gammel mobil.</p>
-      <div class="scroll"><table class="stack"><thead><tr><th>Butikk</th><th class="num">Butikkbonus kr</th></tr></thead><tbody id="a-stores"></tbody></table></div></section>
     <section><h2>Mobiler og priser</h2>
       <div class="scroll"><table class="stack"><thead><tr><th>Merke</th><th>Modell</th><th>Lagring</th><th class="num">Fullpris kr</th><th class="num">Fast innbyttebonus kr</th><th></th></tr></thead><tbody id="a-phones"></tbody></table></div>
       <div class="acts"><button class="btn alt sm" id="add-phone" type="button">Legg til mobil</button></div></section>
@@ -256,7 +249,6 @@ code{background:var(--sky);border-radius:6px;padding:1px 6px;font-size:14px}
 const DEF={
  v:2,
  months:[24,36],
- stores:["Butikk 1","Butikk 2","Butikk 3","Butikk 4","Butikk 5","Butikk 6","Butikk 7","Butikk 8","Butikk 9","Butikk 10","Butikk 11","Butikk 12"].map((n,i)=>({id:"s"+(i+1),name:n,bonus:[500,0,1000,500,0,750,0,500,1000,0,250,500][i]})),
  phones:[
   {id:"p10",brand:"Apple",model:"iPhone 18 Pro Max",tb:1000,v:[{gb:256,p:17990},{gb:512,p:20490},{gb:1024,p:22990}]},
   {id:"p11",brand:"Apple",model:"iPhone 18 Pro",tb:1000,v:[{gb:256,p:15990},{gb:512,p:18490},{gb:1024,p:20990}]},
@@ -299,11 +291,9 @@ const migrate=d=>{if((d.v|0)<2){d=clone(d);d.phones=clone(DEF.phones);d.camps=cl
 try{const s=ls(LSK);if(s)cfg=migrate(JSON.parse(s))}catch(e){}
 
 // ---------- state for the sales flow ----------
-let st={store:"",phone:"",gb:0,tradein:"",months:0,cursub:"",curphone:"",plan:""};
+let st={phone:"",gb:0,tradein:"",months:0,cursub:"",curphone:"",plan:""};
 function fixState(){
  const c=cfg;
- if(!c.stores.find(s=>s.id===st.store))st.store=ls("tnbutikken.store")||c.stores[0]?.id||"";
- if(!c.stores.find(s=>s.id===st.store))st.store=c.stores[0]?.id||"";
  if(!c.phones.find(p=>p.id===st.phone))st.phone=c.phones[0]?.id||"";
  const ph=c.phones.find(p=>p.id===st.phone);
  if(ph&&!ph.v.find(v=>v.gb===st.gb))st.gb=ph.v[0]?.gb||0;
@@ -311,18 +301,18 @@ function fixState(){
  if(!c.plans.find(p=>p.id===st.plan))st.plan=c.plans[1]?.id||c.plans[0]?.id||"";
 }
 function calc(){
- const c=cfg,store=c.stores.find(s=>s.id===st.store)||{name:"",bonus:0};
+ const c=cfg;
  const ph=c.phones.find(p=>p.id===st.phone);if(!ph)return null;
  const va=ph.v.find(v=>v.gb===st.gb)||ph.v[0];
  const camps=campsFor(ph);
  const campSum=camps.reduce((a,k)=>a+num(k.kr),0);
  const ti=num(st.tradein),hasTi=ti>0;
- const tb=hasTi?tbFor(ph,camps):0,sb=hasTi?num(store.bonus):0;
- const total=Math.max(0,va.p-campSum-ti-tb-sb);
+ const tb=hasTi?tbFor(ph,camps):0;
+ const total=Math.max(0,va.p-campSum-ti-tb);
  const m=st.months||36,pm=Math.ceil(total/m);
  const plan=c.plans.find(p=>p.id===st.plan)||{name:"",data:"",p:0};
  const now=num(st.cursub)+num(st.curphone),neu=plan.p+pm;
- return {store,ph,va,camps,campSum,ti,tb,sb,total,m,pm,plan,now,neu,diff:neu-now,potTb:tbFor(ph,camps),potSb:num(store.bonus)};
+ return {ph,va,camps,campSum,ti,tb,total,m,pm,plan,now,neu,diff:neu-now,potTb:tbFor(ph,camps)};
 }
 const gbs=g=>g>=1024?(g/1024)+" TB":g+" GB";
 const today=()=>{const d=new Date();d.setHours(0,0,0,0);return d};
@@ -337,7 +327,6 @@ const tbFor=(p,camps)=>num(p.tb)+camps.reduce((a,k)=>a+num(k.tb),0);
 
 function renderForm(){
  fixState();const c=cfg;
- $("f-store").innerHTML=c.stores.map(s=>`<option value="${esc(s.id)}">${esc(s.name)}</option>`).join("");$("f-store").value=st.store;
  $("f-phone").innerHTML=c.phones.map(p=>`<option value="${esc(p.id)}">${esc(p.brand+" "+p.model)}</option>`).join("");$("f-phone").value=st.phone;
  $("f-months").innerHTML=c.months.map(m=>`<option value="${m}">${m} måneder</option>`).join("");$("f-months").value=st.months;
  $("f-plan").innerHTML=c.plans.map(p=>`<option value="${esc(p.id)}">${esc(p.name)}, ${esc(p.data)}, ${esc(kr(p.p))}/md.</option>`).join("");$("f-plan").value=st.plan;
@@ -351,13 +340,11 @@ function renderGb(){
 function update(){
  const r=calc();if(!r)return;
  $("campnote").textContent=r.camps.length?"Aktiv kampanje: "+r.camps.map(k=>k.name+(num(k.kr)?" −"+kr(k.kr):"")+(k.gift?", får med "+k.gift:"")+(k.until?" (t.o.m. "+shortDate(k.until)+")":"")).join("; "):"Ingen aktiv kampanje på denne mobilen.";
- const bon=[];if(r.potTb)bon.push("innbyttebonus "+kr(r.potTb));if(r.potSb)bon.push("butikkbonus "+kr(r.potSb)+" i "+r.store.name);
- $("bonusnote").textContent=bon.length?(r.ti?"Kunden får ":"Med innbytte får kunden i tillegg ")+bon.join(" og ")+".":"Ingen innbyttebonus på denne mobilen i denne butikken.";
+ $("bonusnote").textContent=r.potTb?(r.ti?"Kunden får ":"Med innbytte får kunden i tillegg ")+"innbyttebonus "+kr(r.potTb)+".":"Ingen innbyttebonus på denne mobilen.";
  const L=[["Fullpris "+r.ph.model+" "+gbs(r.va.gb),kr(r.va.p),0]];
  r.camps.forEach(k=>{if(num(k.kr))L.push([k.name,"−"+kr(k.kr),1]);if(k.gift)L.push(["Får med: "+k.gift,num(k.giftVal)?"verdi "+kr(k.giftVal):"",1])});
  if(r.ti)L.push(["Innbytteverdi","−"+kr(r.ti),1]);
  if(r.tb)L.push(["Innbyttebonus","−"+kr(r.tb),1]);
- if(r.sb)L.push(["Butikkbonus","−"+kr(r.sb),1]);
  $("lines").innerHTML=L.map(([a,b,n])=>`<div class="ln${n?" neg":""}"><span>${esc(a)}</span><b>${esc(b)}</b></div>`).join("");
  $("o-total").textContent=kr(r.total);
  $("o-mlab").firstChild.textContent="Mobil per md. i "+r.m+" md.";
@@ -372,10 +359,9 @@ function update(){
  window.claude?.hot?.snapshot?.(()=>st);
 }
 // events
-const fmap={"f-store":"store","f-phone":"phone","f-months":"months","f-plan":"plan","f-tradein":"tradein","f-cursub":"cursub","f-curphone":"curphone"};
+const fmap={"f-phone":"phone","f-months":"months","f-plan":"plan","f-tradein":"tradein","f-cursub":"cursub","f-curphone":"curphone"};
 document.addEventListener("input",e=>{const k=fmap[e.target.id];if(!k)return;
  st[k]=k==="months"?+e.target.value:e.target.value;
- if(k==="store")ls("tnbutikken.store",st.store);
  if(k==="phone"){fixState();renderGb();}
  update();});
 $("f-gb").addEventListener("click",e=>{const b=e.target.closest("[data-gb]");if(!b)return;st.gb=+b.dataset.gb;renderGb();update();});
@@ -388,8 +374,6 @@ function renderPrices(){
  const c=cfg;fixState();
  if(!c.months.includes(pv.split))pv.split=c.months[c.months.length-1]||36;
  $("p-split").innerHTML=c.months.map(m=>`<button type="button" class="chip" data-split="${m}" aria-pressed="${m===pv.split}">${m} md.</button>`).join("");
- $("p-store").innerHTML=c.stores.map(x=>`<option value="${esc(x.id)}">${esc(x.name)}</option>`).join("");$("p-store").value=st.store;
- const store=c.stores.find(x=>x.id===st.store)||{name:"",bonus:0};
  const q=$("q").value.trim().toLowerCase();
  const brands=[...new Set(c.phones.map(p=>p.brand))];
  $("p-brands").innerHTML=[["all","Alle modeller",c.phones.length],...brands.map(b=>[b,b,c.phones.filter(p=>p.brand===b).length])].map(([v,l,n])=>`<button type="button" data-brand="${esc(v)}" aria-pressed="${pv.brand===v}">${esc(l)} <span>(${n})</span></button>`).join("");
@@ -405,13 +389,12 @@ function renderPrices(){
   const ends=camps.map(daysLeft).filter(x=>x!=null),soon=ends.length?Math.min(...ends):null;
   const tag=camps.length?`<span class="ctag">Kampanje${soon!=null?` <span>· ${dl(soon)}</span>`:""}</span>`:"";
   const strip=camps.length?`<div class="strip"><div>${camps.map(k=>`<div><b>${esc(k.gift?"Får med: "+k.gift:k.name)}</b>${k.gift&&num(k.giftVal)?` <small>verdi ${esc(kr(k.giftVal))}</small>`:""}${num(k.kr)?` <small>${esc(kr(k.kr))} i rabatt</small>`:""}${num(k.tb)?` <small>+ innbyttebonus ${esc(kr(k.tb))}</small>`:""}</div>`).join("")}</div><small>${camps.filter(k=>k.until).map(k=>"til og med "+esc(shortDate(k.until))+" · "+dl(daysLeft(k))).join("<br>")}</small></div>`:"";
-  const det=pv.open[p.id]?`<div class="det"><div class="scroll"><table><thead><tr><th>Lagring</th><th class="num">Pris</th>${c.months.map(x=>`<th class="num">${x} md.</th>`).join("")}</tr></thead><tbody>${p.v.map(v=>{const pr=Math.max(0,v.p-cs);return `<tr><td>${gbs(v.gb)}</td><td class="num">${esc(kr(pr))}</td>${c.months.map(x=>`<td class="num">${esc(kr(Math.ceil(pr/x)))}/md.</td>`).join("")}</tr>`}).join("")}</tbody></table></div><p>Med innbytte trekkes i tillegg fra: innbyttebonus <b>${esc(kr(tb))}</b> og butikkbonus i ${esc(store.name)} <b>${esc(kr(num(store.bonus)))}</b>, til sammen <b>${esc(kr(tb+num(store.bonus)))}</b>.</p></div>`:"";
+  const det=pv.open[p.id]?`<div class="det"><div class="scroll"><table><thead><tr><th>Lagring</th><th class="num">Pris</th>${c.months.map(x=>`<th class="num">${x} md.</th>`).join("")}</tr></thead><tbody>${p.v.map(v=>{const pr=Math.max(0,v.p-cs);return `<tr><td>${gbs(v.gb)}</td><td class="num">${esc(kr(pr))}</td>${c.months.map(x=>`<td class="num">${esc(kr(Math.ceil(pr/x)))}/md.</td>`).join("")}</tr>`}).join("")}</tbody></table></div>${tb?`<p>Med innbytte trekkes i tillegg fra: innbyttebonus <b>${esc(kr(tb))}</b>.</p>`:""}</div>`:"";
   return `<li class="pc"><div class="pcm"><div class="pic">${PHONE}</div><div><div class="pct"><h3>${esc(p.brand+" "+p.model)}</h3>${tag}</div><div class="chips sm" role="group" aria-label="Lagring">${p.v.map(v=>`<button type="button" class="chip" data-card="${esc(p.id)}" data-cgb="${v.gb}" aria-pressed="${v.gb===gb}">${gbs(v.gb)}</button>`).join("")}</div><div class="pp"><div><strong>${esc(kr(price))}</strong><span>Fullpris${cs?`<s>${esc(kr(va.p))}</s>`:""}</span></div><div><strong>${esc(kr(pm))}/md.</strong><span>i ${m} md.</span></div>${cs?`<em>Spar ${esc(kr(cs))}</em>`:""}</div></div><div class="pca"><button type="button" class="btn sm" data-offer="${esc(p.id)}" data-ogb="${gb}">Lag tilbud</button><button type="button" class="btn alt sm" data-det="${esc(p.id)}" aria-expanded="${!!pv.open[p.id]}">${pv.open[p.id]?"Skjul detaljer":"Vis detaljer"}</button></div></div>${strip}${det}</li>`;
  }).join("")||`<li class="pc"><div class="pcm" style="display:block">Ingen modeller passer søket.</div></li>`;
  $("st").tBodies[0].innerHTML=c.plans.map(p=>`<tr><td>${esc(p.name)}</td><td>${esc(p.data)}</td><td class="num">${esc(kr(p.p))}</td></tr>`).join("");
 }
 $("q").addEventListener("input",renderPrices);
-$("p-store").addEventListener("change",e=>{st.store=e.target.value;ls("tnbutikken.store",st.store);renderPrices();});
 $("v-priser").addEventListener("click",e=>{
  const b=e.target.closest("button");if(!b)return;
  if(b.dataset.split){pv.split=+b.dataset.split;ls("tnbutikken.split",pv.split);}
@@ -427,7 +410,6 @@ $("v-priser").addEventListener("click",e=>{
 const uid=p=>p+Math.random().toString(36).slice(2,8);
 function renderAdmin(){
  const d=draft;
- $("a-stores").innerHTML=d.stores.map((s,i)=>`<tr><td><input aria-label="Butikknavn" data-a="stores.${i}.name" value="${esc(s.name)}"></td><td class="num"><input aria-label="Butikkbonus for ${esc(s.name)}" type="number" step="50" min="0" data-a="stores.${i}.bonus" value="${esc(s.bonus)}"></td></tr>`).join("");
  $("a-phones").innerHTML=d.phones.map((p,i)=>p.v.map((v,j)=>`<tr>${j===0?`<td><input aria-label="Merke" data-a="phones.${i}.brand" value="${esc(p.brand)}"></td><td><input aria-label="Modell" data-a="phones.${i}.model" value="${esc(p.model)}"></td>`:`<td></td><td></td>`}<td><select aria-label="Lagring" data-a="phones.${i}.v.${j}.gb" data-n="1">${[64,128,256,512,1024].map(g=>`<option value="${g}"${g===v.gb?" selected":""}>${gbs(g)}</option>`).join("")}</select></td><td class="num"><input aria-label="Fullpris" type="number" step="10" min="0" data-a="phones.${i}.v.${j}.p" value="${esc(v.p)}"></td><td class="num">${j===0?`<input aria-label="Innbyttebonus" type="number" step="50" min="0" data-a="phones.${i}.tb" value="${esc(p.tb)}">`:""}</td><td>${j===0?`<button class="btn alt sm" type="button" data-add-v="${i}">+ lagring</button> <button class="btn alt sm" type="button" data-del="phones.${i}">Fjern</button>`:`<button class="btn alt sm" type="button" data-del="phones.${i}.v.${j}">Fjern</button>`}</td></tr>`).join("")).join("");
  const phOpts=sel=>`<option value="all"${sel==="all"?" selected":""}>Alle mobiler</option>`+[...new Set(d.phones.map(p=>p.brand))].map(b=>`<option value="brand:${esc(b)}"${sel==="brand:"+b?" selected":""}>Alle ${esc(b)}</option>`).join("")+d.phones.map(p=>`<option value="${esc(p.id)}"${p.id===sel?" selected":""}>${esc(p.brand+" "+p.model)}</option>`).join("");
  $("a-camps").innerHTML=d.camps.map((k,i)=>`<tr><td><input type="checkbox" aria-label="Aktiv" data-a="camps.${i}.on"${k.on?" checked":""}></td><td><input aria-label="Kampanjenavn" data-a="camps.${i}.name" value="${esc(k.name)}"></td><td><select aria-label="Gjelder" data-a="camps.${i}.ph">${phOpts(k.ph)}</select></td><td class="num"><input aria-label="Rabatt" type="number" step="50" min="0" data-a="camps.${i}.kr" value="${esc(k.kr)}"></td><td><input aria-label="Får med" data-a="camps.${i}.gift" value="${esc(k.gift||"")}" placeholder="Ingen gave"></td><td class="num"><input aria-label="Gaveverdi" type="number" step="10" min="0" data-a="camps.${i}.giftVal" value="${esc(k.giftVal||0)}"></td><td class="num"><input aria-label="Ekstra innbyttebonus" type="number" step="50" min="0" data-a="camps.${i}.tb" value="${esc(k.tb||0)}"></td><td><input aria-label="Til og med" type="date" data-a="camps.${i}.until" value="${esc(k.until||"")}"></td><td><button class="btn alt sm" type="button" data-del="camps.${i}">Fjern</button></td></tr>`).join("");
