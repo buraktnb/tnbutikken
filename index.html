@@ -461,7 +461,7 @@ function renderPrices(){
  const list=c.phones.filter(p=>(pv.ft==="all"||pTypes(campsFor(p)).includes(pv.ft))&&(pv.brand==="all"||p.brand===pv.brand)&&(!q||(p.brand+" "+p.model).toLowerCase().includes(q)));
  const nC=c.phones.filter(p=>campsFor(p).length).length;
  $("p-cnt").innerHTML=`<span>${c.phones.length} modeller</span><span class="c">${nC} med kampanje</span>`;
- campBanner("p-camps",liveCamps(),"Kampanjer nå","Felles for alle butikkene. Vis kunden dette først.");
+ $("p-camps").hidden=true;
  const m=pv.split;
  $("p-list").innerHTML=list.map(p=>{
   const camps=campsFor(p),cs=ded(camps),sv=sav(camps),ic=incs(camps),tb=tbFor(p,camps);

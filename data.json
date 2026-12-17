@@ -944,15 +944,15 @@
   {
    "id": "k1",
    "on": true,
-   "name": "AirPods 5 følger med",
+   "name": "AirPods 5 + innbyttebonus",
    "ph": "p10,p11,t1,t2,t3,p1,p12,p13,t23",
    "kr": 0,
    "inc": false,
    "gift": "AirPods 5",
-   "giftVal": 2690,
-   "tb": 0,
+   "giftVal": 1690,
+   "tb": 1000,
    "until": "",
-   "note": "Telenor.no viser «Spar 2 690» på disse modellene. Det er AirPods 5 som følger med, ikke en rabatt på mobilen.",
+   "note": "Telenor.no viser «Spar 2 690» på disse modellene: AirPods 5 (verdi 1 690) følger med, pluss 1 000 i innbyttebonus. Ikke rabatt på mobilen.",
    "uk": false
   },
   {
@@ -1095,6 +1095,6 @@
    "p": 599
   }
  ],
- "updated": "2026-12-17T15:18:50.907837+00:00",
+ "updated": "2026-12-17T15:36:09.351443+00:00",
  "kilde": "Modeller, priser og kampanjer fra telenor.no 17.12.2026. Innbyttebonus legges inn i Admin."
 }
