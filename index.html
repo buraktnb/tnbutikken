@@ -238,6 +238,10 @@ code{background:var(--sky);border-radius:6px;padding:1px 6px;font-size:14px}
       <div class="acts"><button class="btn alt sm" id="add-plan" type="button">Legg til abonnement</button></div></section>
     <section><h2>Nedbetalingstider</h2>
       <div style="max-width:320px"><label for="a-months">Måneder, skilt med komma</label><input id="a-months"></div></section>
+    <section id="a-gh" hidden><h2>Lagre for alle butikker</h2>
+      <p class="note" style="margin-top:0">Med en GitHub-nøkkel lagres endringene dine for alle butikker, og selgerne ser dem innen et par minutter. Nøkkelen lagres bare i denne nettleseren. Uten nøkkel lagres endringer bare på denne PC-en.</p>
+      <div style="max-width:420px"><label for="gh-tok">GitHub-nøkkel</label><input id="gh-tok" type="password" autocomplete="off" spellcheck="false"></div>
+      <div class="acts"><button class="btn alt sm" id="gh-set" type="button">Lagre nøkkel</button><button class="btn alt sm" id="gh-del" type="button">Fjern nøkkel</button><span class="flash" id="gh-msg" role="status"></span></div></section>
     <div class="savebar"><button class="btn" id="save" type="button">Lagre endringer</button><button class="btn alt" id="undo" type="button">Angre ulagrede endringer</button><button class="btn alt" id="restore" type="button">Tilbakestill til eksempeldata</button><span class="flash" id="saved" role="status"></span></div>
   </div>
 </div>
@@ -284,6 +288,8 @@ const kr=n=>(Math.round(n)).toLocaleString("nb-NO").replace(/\u00a0/g," ")+",-";
 const num=v=>{const n=parseFloat(String(v).replace(",","."));return isFinite(n)&&n>0?n:0};
 const clone=o=>JSON.parse(JSON.stringify(o));
 const LSK="tnbutikken.config.v1";
+const GH=(()=>{const m=/^([\w-]+)\.github\.io$/.exec(location.hostname),r=location.pathname.split("/")[1];return m&&r?{o:m[1],r}:null})();
+const ghTok=()=>ls("tnbutikken.ghtoken")||"";
 let cfg=clone(DEF),draft=null,db=null,canWrite=false,src="eksempeldata";
 
 function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
@@ -442,7 +448,12 @@ $("restore").addEventListener("click",()=>{draft=clone(DEF);renderAdmin();dirty(
 $("save").addEventListener("click",async()=>{
  if(!draft.months.length)draft.months=[36];
  const next=clone(draft);next.updated=new Date().toISOString();
- if(db&&canWrite){
+ if(GH){
+  if(!ghTok()){cfg=next;ls(LSK,JSON.stringify(next));isDirty=false;flash("");$("saved").style.color="var(--red)";$("saved").textContent="Lagret bare på denne PC-en. Legg inn GitHub-nøkkel over for å lagre for alle butikker.";}
+  else try{$("save").disabled=true;$("saved").style.color="";$("saved").textContent="Lagrer for alle butikker …";await ghSave(next);cfg=next;ls(LSK,JSON.stringify(next));ls("tnbutikken.pushed",next.updated);isDirty=false;flash("Lagret for alle butikker. Selgerne ser endringene innen et par minutter.");}
+  catch(e){flash("");$("saved").style.color="var(--red)";$("saved").textContent="Kunne ikke lagre for alle: "+(e?.message||e)+". Ingenting er endret for selgerne.";}
+  finally{$("save").disabled=false}
+ }else if(db&&canWrite){
   try{$("save").disabled=true;await db.doc("config/main").set(next);cfg=next;ls(LSK,JSON.stringify(next));isDirty=false;flash("Lagret. Alle selgere får de nye tallene.");}
   catch(e){flash("");$("saved").style.color="var(--red)";$("saved").textContent="Kunne ikke lagre for alle: "+(e?.message||e)+". Lagret bare i denne nettleseren.";cfg=next;ls(LSK,JSON.stringify(next));}
   finally{$("save").disabled=false}
@@ -575,6 +586,43 @@ function start(saved){
 }
 const h=window.claude?.hot;
 h?.ready?h.ready(start):start(h?.data??{});
+
+// ---------- felles data på GitHub Pages ----------
+function applyRemote(d){
+ cfg=migrate(clone(d));ls(LSK,JSON.stringify(cfg));showSrc();
+ const v=location.hash.slice(1);
+ if(v==="admin"){if(!isDirty){draft=clone(cfg);renderAdmin();}}
+ else if(v==="tilbud")renderForm();else renderPrices();
+}
+async function ghLoad(){
+ if(!GH)return;
+ try{const r=await fetch("data.json?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;
+  const d=await r.json();if(!d||!Array.isArray(d.phones))return;
+  const pushed=ls("tnbutikken.pushed")||"";
+  if(pushed&&(d.updated||"")<pushed)return;
+  if(d.updated&&d.updated===cfg.updated)return;
+  applyRemote(d);
+ }catch(e){}
+}
+async function ghSave(next){
+ const url=`https://api.github.com/repos/${GH.o}/${GH.r}/contents/data.json`,hd={Authorization:"Bearer "+ghTok(),Accept:"application/vnd.github+json"};
+ let sha;const g=await fetch(url+"?t="+Date.now(),{headers:hd,cache:"no-store"});
+ if(g.status===401||g.status===403)throw new Error("GitHub-nøkkelen virker ikke eller mangler tilgang");
+ if(g.ok)sha=(await g.json()).sha;
+ const body={message:"Priser oppdatert i Admin",content:btoa(unescape(encodeURIComponent(JSON.stringify(next,null,1)))),...(sha?{sha}:{})};
+ const r=await fetch(url,{method:"PUT",headers:hd,body:JSON.stringify(body)});
+ if(!r.ok){const t=await r.json().catch(()=>({}));throw new Error(r.status===401||r.status===403||r.status===404?"GitHub-nøkkelen virker ikke eller mangler skrivetilgang":(t.message||"feil "+r.status))}
+}
+if(GH){
+ $("a-gh").hidden=false;
+ const gm=t=>{$("gh-msg").textContent=t};
+ gm(ghTok()?"Nøkkel er lagt inn.":"Ingen nøkkel lagt inn.");
+ $("gh-set").addEventListener("click",()=>{const t=$("gh-tok").value.trim();if(!t){gm("Lim inn nøkkelen først.");return}ls("tnbutikken.ghtoken",t);$("gh-tok").value="";gm("Nøkkel er lagt inn.");});
+ $("gh-del").addEventListener("click",()=>{try{localStorage.removeItem("tnbutikken.ghtoken")}catch(e){}gm("Nøkkelen er fjernet fra denne nettleseren.");});
+ ghLoad();
+ document.addEventListener("visibilitychange",()=>{if(!document.hidden)ghLoad()});
+ setInterval(ghLoad,180000);
+}
 
 // ---------- shared config (db) ----------
 (async()=>{
