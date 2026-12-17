@@ -1012,21 +1012,6 @@
    "uk": false
   },
   {
-   "id": "k6",
-   "on": true,
-   "name": "Butikktilbud: Galaxy Watch",
-   "ph": "brand:Samsung",
-   "kr": 0,
-   "inc": false,
-   "gift": "30 % rabatt på Galaxy Watch Ultra2 eller Galaxy Watch9",
-   "giftVal": 0,
-   "tb": 0,
-   "until": "2026-12-31",
-   "note": "Bare i Telenorbutikken. Klokka kjøpes samtidig med en ny Samsung-mobil, og rabatten trekkes i kassen.",
-   "uk": false,
-   "typ": "ingen"
-  },
-  {
    "id": "k7",
    "on": true,
    "name": "Apple Watch",
@@ -1095,6 +1080,6 @@
    "p": 599
   }
  ],
- "updated": "2026-12-17T15:36:09.351443+00:00",
+ "updated": "2026-12-17T15:40:40.327046+00:00",
  "kilde": "Modeller, priser og kampanjer fra telenor.no 17.12.2026. Innbyttebonus legges inn i Admin."
 }
