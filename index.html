@@ -326,13 +326,7 @@ const DEF={
   {id:"p19",brand:"Google",model:"Pixel 11 Pro",tb:1500,v:[{gb:256,p:13990},{gb:512,p:15990}]},
   {id:"p20",brand:"Google",model:"Pixel 11",tb:1500,v:[{gb:128,p:10490},{gb:256,p:11490}]}
  ],
- camps:[
-  {id:"c1",on:true,name:"Julegave",ph:"brand:Apple",kr:0,gift:"Trådløse ørepropper",giftVal:2490,tb:1000,until:"2027-01-03"},
-  {id:"c2",on:true,name:"Juleuke",ph:"p14",kr:0,gift:"Smartklokke",giftVal:3990,tb:0,until:"2026-12-24"},
-  {id:"c3",on:true,name:"Vinterpris",ph:"p18",kr:1500,gift:"",giftVal:0,tb:0,until:"2027-01-17"},
-  {id:"c4",on:true,name:"Bytt til Pixel",ph:"p19",kr:0,gift:"",giftVal:0,tb:2000,until:"2026-12-31"},
-  {id:"c5",on:false,name:"Pro-uke",ph:"p11",kr:1500,gift:"",giftVal:0,tb:0,until:""}
- ],
+ camps:[],
  plans:[
   {id:"a1",name:"Mobil Basis",data:"5 GB",p:299},
   {id:"a2",name:"Mobil Pluss",data:"20 GB",p:399},
@@ -544,7 +538,7 @@ $("save").addEventListener("click",async()=>{
  const next=clone(draft);next.updated=new Date().toISOString();
  if(GH){
   if(!ghTok()){cfg=next;ls(LSK,JSON.stringify(next));isDirty=false;flash("");$("saved").style.color="var(--red)";$("saved").textContent="Lagret bare på denne PC-en. Legg inn GitHub-nøkkel over for å lagre for alle butikker.";}
-  else try{$("save").disabled=true;$("saved").style.color="";$("saved").textContent="Lagrer for alle butikker …";await ghSave(next);cfg=next;ls(LSK,JSON.stringify(next));ls("tnbutikken.pushed",next.updated);isDirty=false;flash("Lagret for alle butikker. Selgerne ser endringene innen et par minutter.");}
+  else try{$("save").disabled=true;$("saved").style.color="";$("saved").textContent="Lagrer for alle butikker …";await ghSave(next);cfg=next;ls(LSK,JSON.stringify(next));ls("tnbutikken.pushed",next.updated);ls("tnbutikken.pushedAt",String(Date.now()));isDirty=false;flash("Lagret for alle butikker. Selgerne ser endringene innen et par minutter.");}
   catch(e){flash("");$("saved").style.color="var(--red)";$("saved").textContent="Kunne ikke lagre for alle: "+(e?.message||e)+". Ingenting er endret for selgerne.";}
   finally{$("save").disabled=false}
  }else if(db&&canWrite){
@@ -739,8 +733,9 @@ async function ghLoad(){
  if(!GH)return;
  try{const r=await fetch("data.json?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;
   const d=await r.json();if(!d||!Array.isArray(d.phones))return;
-  const pushed=ls("tnbutikken.pushed")||"";
-  if(pushed&&(d.updated||"")<pushed)return;
+  const pushed=ls("tnbutikken.pushed")||"",pAt=+(ls("tnbutikken.pushedAt")||0);
+  if(pushed&&(d.updated||"")<pushed&&Date.now()-pAt<15*60e3)return;
+  try{localStorage.removeItem("tnbutikken.pushed")}catch(e){}
   if(d.updated&&d.updated===cfg.updated)return;
   applyRemote(d);
  }catch(e){}
