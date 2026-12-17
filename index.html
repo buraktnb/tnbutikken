@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>TNBUTIKKEN</title>
-<meta name="claude:search" content="TNBUTIKKEN er et internt salgsverktøy for mobilbutikker. Selgeren velger butikk og mobil, beregner pris med innbytte, sammenligner kundens nåværende og nye månedspris og kopierer et ferdig kundetilbud. En adminside lar salgssjefen endre priser, kampanjer, butikkbonuser og tilbudsmaler. Ligner en prisoversikt og innbyttekalkulator for butikkselgere.">
+<meta name="claude:search" content="TNBUTIKKEN er et internt salgsverktøy for mobilbutikker. Selgeren velger butikk og mobil, beregner pris med innbytte, sammenligner kundens nåværende og nye månedspris og viser kunden alt på skjermen i salgsøyeblikket. En adminside lar salgssjefen endre priser, kampanjer og butikkbonuser. Ligner en prisoversikt og innbyttekalkulator for butikkselgere.">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#07072e);--ink:light-dark(#08083a,#eef0ff);--mut:light-dark(#4a4a6a,#b4b6d6);--blue:light-dark(#1a1aff,#7c7cff);--blue2:light-dark(#0000c8,#a3a3ff);--cyan:#19aaf8;--sky:light-dark(#e8fefe,#0c1550);--lav:light-dark(#efeffd,#14145a);--line:light-dark(#dcdcec,#26266a);--card:light-dark(#fff,#0d0d40);--ok:light-dark(#00804a,#5fe0a6)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -70,7 +70,6 @@ button{font:inherit}
 .bar b{white-space:nowrap}
 .verdict{margin-top:10px;font-weight:700;font-size:18px}
 .verdict.save{color:var(--ok)}
-.offer{white-space:pre-wrap;background:var(--sky);border-radius:16px;padding:18px;font-size:16px;max-height:420px;overflow:auto}
 .acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px;align-items:center}
 .flash{color:var(--ok);font-weight:500;font-size:15px}
 table{border-collapse:collapse;width:100%;font-size:16px}
@@ -154,7 +153,7 @@ code{background:var(--sky);border-radius:6px;padding:1px 6px;font-size:14px}
 <!-- LAG TILBUD -->
 <div class="view" id="v-tilbud" hidden>
   <div class="lead">
-    <div><h1>Nytt tilbud til kunden</h1><p>Velg mobil, regn ut innbytte, sammenlign med det kunden betaler i dag og kopier et ferdig tilbud.</p></div>
+    <div><h1>Nytt tilbud til kunden</h1><p>Velg mobil, regn ut innbytte og vis kunden hva de betaler i dag mot hva de får nå.</p></div>
     <button class="btn alt" id="reset" type="button">Ny kunde</button>
   </div>
   <div class="grid">
@@ -162,12 +161,9 @@ code{background:var(--sky);border-radius:6px;padding:1px 6px;font-size:14px}
       <div class="step"><h2><span>1</span>Hvilken mobil vil kunden ha?</h2>
         <div class="row">
           <div><label for="f-store">Butikk</label><select id="f-store"></select></div>
-          <div><label for="f-seller">Selger</label><input id="f-seller" placeholder="Ditt navn" autocomplete="name"></div>
-        </div>
-        <div class="row" style="margin-top:14px">
           <div><label for="f-phone">Ny mobil</label><select id="f-phone"></select></div>
-          <div><label>Lagring</label><div class="chips" id="f-gb" role="group" aria-label="Lagring"></div></div>
         </div>
+        <div style="margin-top:14px"><label>Lagring</label><div class="chips" id="f-gb" role="group" aria-label="Lagring"></div></div>
         <p class="note" id="campnote"></p>
       </div>
 
@@ -187,14 +183,6 @@ code{background:var(--sky);border-radius:6px;padding:1px 6px;font-size:14px}
         <div style="margin-top:14px"><label for="f-plan">Nytt abonnement</label><select id="f-plan"></select></div>
       </div>
 
-      <div class="step"><h2><span>4</span>Tilbudet er klart</h2>
-        <div class="row">
-          <div><label for="f-cust">Kundens navn <small>valgfritt</small></label><input id="f-cust" autocomplete="off"></div>
-          <div><label for="f-tpl">Tilbudsmal</label><select id="f-tpl"></select></div>
-        </div>
-        <div class="offer" id="offer" style="margin-top:14px" aria-live="polite"></div>
-        <div class="acts"><button class="btn" id="copy" type="button">Kopier tilbud</button><span class="flash" id="copied" role="status"></span></div>
-      </div>
     </div>
 
     <aside class="calc" aria-label="Beregning">
@@ -234,7 +222,7 @@ code{background:var(--sky);border-radius:6px;padding:1px 6px;font-size:14px}
 
 <!-- ADMIN -->
 <div class="view" id="v-admin" hidden>
-  <div class="lead"><div><h1>Admin</h1><p>Endre butikkbonus, priser, kampanjer, abonnement og tilbudsmaler. Trykk Lagre endringer, så bruker alle nye tilbud de nye tallene.</p></div></div>
+  <div class="lead"><div><h1>Admin</h1><p>Endre butikkbonus, priser, kampanjer og abonnement. Trykk Lagre endringer, så bruker alle beregninger de nye tallene.</p></div></div>
   <div class="adm">
     <section id="imp"><h2>Importer prisfil</h2>
       <p class="note" style="margin-top:0">Last opp prisfilen du får på e-post (Excel eller CSV), eller lim inn rader du har kopiert fra Excel. Du ser alle endringer før noe blir lagret.</p>
@@ -255,10 +243,6 @@ code{background:var(--sky);border-radius:6px;padding:1px 6px;font-size:14px}
     <section><h2>Abonnement</h2>
       <div class="scroll"><table class="stack"><thead><tr><th>Navn</th><th>Data</th><th class="num">Pris kr/md.</th><th></th></tr></thead><tbody id="a-plans"></tbody></table></div>
       <div class="acts"><button class="btn alt sm" id="add-plan" type="button">Legg til abonnement</button></div></section>
-    <section><h2>Tilbudsmaler</h2>
-      <p class="note" style="margin-top:0">Feltene i krøllparentes fylles inn automatisk: <span id="phs"></span></p>
-      <div id="a-tpls" class="adm" style="gap:18px;margin-top:12px"></div>
-      <div class="acts"><button class="btn alt sm" id="add-tpl" type="button">Legg til mal</button></div></section>
     <section><h2>Nedbetalingstider</h2>
       <div style="max-width:320px"><label for="a-months">Måneder, skilt med komma</label><input id="a-months"></div></section>
     <div class="savebar"><button class="btn" id="save" type="button">Lagre endringer</button><button class="btn alt" id="undo" type="button">Angre ulagrede endringer</button><button class="btn alt" id="restore" type="button">Tilbakestill til eksempeldata</button><span class="flash" id="saved" role="status"></span></div>
@@ -300,13 +284,8 @@ const DEF={
   {id:"a2",name:"Mobil Pluss",data:"20 GB",p:399},
   {id:"a3",name:"Mobil Fri",data:"Fri data",p:499},
   {id:"a4",name:"Mobil Fri Max",data:"Fri data, 5G maks",p:599}
- ],
- tpls:[
-  {id:"t1",name:"Standard",text:"Hei {kunde}!\n\nTakk for besøket i {butikk}. Her er tilbudet vårt:\n\nNy mobil: {mobil} {lagring}\nFullpris: {fullpris}\n{rabatter}\nDin pris for mobilen: {totalpris}\nNedbetalt over {mnd} måneder: {mobil_mnd} per måned\n\nAbonnement: {abonnement} ({abo_data}) {abo_pris} per måned\n\nNy månedspris totalt: {ny_mnd}\nDu betaler i dag: {naa_mnd}\n{forskjell}\n\nTilbudet gjelder til {gyldig}. Innbytteverdien er veiledende til mobilen er vurdert.\n\nHilsen {selger}\n{butikk}"},
-  {id:"t2",name:"Kort SMS",text:"Hei {kunde}! {mobil} {lagring} for {totalpris} ({mobil_mnd}/mnd i {mnd} mnd) + {abonnement} {abo_pris}/mnd. Totalt {ny_mnd}/mnd. {forskjell} Gjelder til {gyldig}. Mvh {selger}, {butikk}"}
  ]
 };
-const PH=["kunde","butikk","selger","mobil","lagring","fullpris","rabatter","totalpris","mnd","mobil_mnd","abonnement","abo_data","abo_pris","ny_mnd","naa_mnd","forskjell","gyldig","dato"];
 const $=i=>document.getElementById(i);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
 const kr=n=>(Math.round(n)).toLocaleString("nb-NO").replace(/\u00a0/g," ")+",-";
@@ -320,7 +299,7 @@ const migrate=d=>{if((d.v|0)<2){d=clone(d);d.phones=clone(DEF.phones);d.camps=cl
 try{const s=ls(LSK);if(s)cfg=migrate(JSON.parse(s))}catch(e){}
 
 // ---------- state for the sales flow ----------
-let st={store:"",seller:ls("tnbutikken.seller")||"",phone:"",gb:0,tradein:"",months:0,cursub:"",curphone:"",plan:"",cust:"",tpl:""};
+let st={store:"",phone:"",gb:0,tradein:"",months:0,cursub:"",curphone:"",plan:""};
 function fixState(){
  const c=cfg;
  if(!c.stores.find(s=>s.id===st.store))st.store=ls("tnbutikken.store")||c.stores[0]?.id||"";
@@ -330,7 +309,6 @@ function fixState(){
  if(ph&&!ph.v.find(v=>v.gb===st.gb))st.gb=ph.v[0]?.gb||0;
  if(!c.months.includes(st.months))st.months=c.months[c.months.length-1]||36;
  if(!c.plans.find(p=>p.id===st.plan))st.plan=c.plans[1]?.id||c.plans[0]?.id||"";
- if(!c.tpls.find(t=>t.id===st.tpl))st.tpl=c.tpls[0]?.id||"";
 }
 function calc(){
  const c=cfg,store=c.stores.find(s=>s.id===st.store)||{name:"",bonus:0};
@@ -345,20 +323,6 @@ function calc(){
  const plan=c.plans.find(p=>p.id===st.plan)||{name:"",data:"",p:0};
  const now=num(st.cursub)+num(st.curphone),neu=plan.p+pm;
  return {store,ph,va,camps,campSum,ti,tb,sb,total,m,pm,plan,now,neu,diff:neu-now,potTb:tbFor(ph,camps),potSb:num(store.bonus)};
-}
-function fmtDate(d){return d.toLocaleDateString("nb-NO",{day:"numeric",month:"long",year:"numeric"})}
-function offerText(r){
- const t=cfg.tpls.find(x=>x.id===st.tpl);if(!t||!r)return "";
- const rab=[];
- r.camps.forEach(k=>{if(num(k.kr))rab.push(k.name+": −"+kr(k.kr));if(k.gift)rab.push("Får med: "+k.gift+(num(k.giftVal)?" (verdi "+kr(k.giftVal)+")":""))});
- if(r.ti)rab.push("Innbytte av gammel mobil: −"+kr(r.ti));
- if(r.tb)rab.push("Innbyttebonus: −"+kr(r.tb));
- if(r.sb)rab.push("Butikkbonus "+r.store.name+": −"+kr(r.sb));
- const g=new Date();g.setDate(g.getDate()+7);
- let fk="";
- if(r.now>0)fk=r.diff<0?"Du sparer "+kr(-r.diff)+" per måned.":r.diff>0?"Det er "+kr(r.diff)+" mer per måned enn i dag.":"Samme månedspris som i dag.";
- const map={kunde:st.cust.trim()||"",butikk:r.store.name,selger:st.seller.trim()||"",mobil:r.ph.brand+" "+r.ph.model,lagring:gbs(r.va.gb),fullpris:kr(r.va.p),rabatter:rab.join("\n"),totalpris:kr(r.total),mnd:r.m,mobil_mnd:kr(r.pm),abonnement:r.plan.name,abo_data:r.plan.data,abo_pris:kr(r.plan.p),ny_mnd:kr(r.neu),naa_mnd:r.now>0?kr(r.now):"ikke oppgitt",forskjell:fk,gyldig:fmtDate(g),dato:fmtDate(new Date())};
- return t.text.replace(/\{(\w+)\}/g,(m,k)=>k in map?String(map[k]):m).replace(/Hei !/g,"Hei!").replace(/\n{3,}/g,"\n\n").trim();
 }
 const gbs=g=>g>=1024?(g/1024)+" TB":g+" GB";
 const today=()=>{const d=new Date();d.setHours(0,0,0,0);return d};
@@ -377,8 +341,7 @@ function renderForm(){
  $("f-phone").innerHTML=c.phones.map(p=>`<option value="${esc(p.id)}">${esc(p.brand+" "+p.model)}</option>`).join("");$("f-phone").value=st.phone;
  $("f-months").innerHTML=c.months.map(m=>`<option value="${m}">${m} måneder</option>`).join("");$("f-months").value=st.months;
  $("f-plan").innerHTML=c.plans.map(p=>`<option value="${esc(p.id)}">${esc(p.name)}, ${esc(p.data)}, ${esc(kr(p.p))}/md.</option>`).join("");$("f-plan").value=st.plan;
- $("f-tpl").innerHTML=c.tpls.map(t=>`<option value="${esc(t.id)}">${esc(t.name)}</option>`).join("");$("f-tpl").value=st.tpl;
- for(const k of["seller","tradein","cursub","curphone","cust"])if($("f-"+k).value!==String(st[k]))$("f-"+k).value=st[k];
+ for(const k of["tradein","cursub","curphone"])if($("f-"+k).value!==String(st[k]))$("f-"+k).value=st[k];
  renderGb();update();
 }
 function renderGb(){
@@ -406,28 +369,17 @@ function update(){
  else if(r.diff<0){vd.className="verdict save";vd.textContent="Kunden sparer "+kr(-r.diff)+" per måned";}
  else if(r.diff>0){vd.className="verdict";vd.textContent=kr(r.diff)+" mer per måned enn i dag";}
  else{vd.className="verdict";vd.textContent="Samme månedspris som i dag";}
- $("offer").textContent=offerText(r);
  window.claude?.hot?.snapshot?.(()=>st);
 }
 // events
-const fmap={"f-store":"store","f-phone":"phone","f-months":"months","f-plan":"plan","f-tpl":"tpl","f-seller":"seller","f-tradein":"tradein","f-cursub":"cursub","f-curphone":"curphone","f-cust":"cust"};
+const fmap={"f-store":"store","f-phone":"phone","f-months":"months","f-plan":"plan","f-tradein":"tradein","f-cursub":"cursub","f-curphone":"curphone"};
 document.addEventListener("input",e=>{const k=fmap[e.target.id];if(!k)return;
  st[k]=k==="months"?+e.target.value:e.target.value;
- if(k==="seller")ls("tnbutikken.seller",st.seller);
  if(k==="store")ls("tnbutikken.store",st.store);
  if(k==="phone"){fixState();renderGb();}
  update();});
 $("f-gb").addEventListener("click",e=>{const b=e.target.closest("[data-gb]");if(!b)return;st.gb=+b.dataset.gb;renderGb();update();});
-$("reset").addEventListener("click",()=>{Object.assign(st,{tradein:"",cursub:"",curphone:"",cust:""});renderForm();$("f-phone").focus();});
-$("copy").addEventListener("click",async()=>{
- const t=$("offer").textContent;let ok=false;
- try{await navigator.clipboard.writeText(t);ok=true}catch(e){
-  try{const ta=document.createElement("textarea");ta.value=t;ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);ta.select();ok=document.execCommand("copy");ta.remove()}catch(e2){}
- }
- if(!ok){const s=getSelection(),rg=document.createRange();rg.selectNodeContents($("offer"));s.removeAllRanges();s.addRange(rg);}
- $("copied").textContent=ok?"Kopiert. Lim inn i SMS eller e-post.":"Teksten er merket. Trykk Ctrl+C eller ⌘C for å kopiere.";
- setTimeout(()=>$("copied").textContent="",4000);
-});
+$("reset").addEventListener("click",()=>{Object.assign(st,{tradein:"",cursub:"",curphone:""});renderForm();$("f-phone").focus();});
 
 // ---------- prisoversikt ----------
 let pv={brand:"all",split:+(ls("tnbutikken.split")||0),sel:{},open:{}};
@@ -480,10 +432,8 @@ function renderAdmin(){
  const phOpts=sel=>`<option value="all"${sel==="all"?" selected":""}>Alle mobiler</option>`+[...new Set(d.phones.map(p=>p.brand))].map(b=>`<option value="brand:${esc(b)}"${sel==="brand:"+b?" selected":""}>Alle ${esc(b)}</option>`).join("")+d.phones.map(p=>`<option value="${esc(p.id)}"${p.id===sel?" selected":""}>${esc(p.brand+" "+p.model)}</option>`).join("");
  $("a-camps").innerHTML=d.camps.map((k,i)=>`<tr><td><input type="checkbox" aria-label="Aktiv" data-a="camps.${i}.on"${k.on?" checked":""}></td><td><input aria-label="Kampanjenavn" data-a="camps.${i}.name" value="${esc(k.name)}"></td><td><select aria-label="Gjelder" data-a="camps.${i}.ph">${phOpts(k.ph)}</select></td><td class="num"><input aria-label="Rabatt" type="number" step="50" min="0" data-a="camps.${i}.kr" value="${esc(k.kr)}"></td><td><input aria-label="Får med" data-a="camps.${i}.gift" value="${esc(k.gift||"")}" placeholder="Ingen gave"></td><td class="num"><input aria-label="Gaveverdi" type="number" step="10" min="0" data-a="camps.${i}.giftVal" value="${esc(k.giftVal||0)}"></td><td class="num"><input aria-label="Ekstra innbyttebonus" type="number" step="50" min="0" data-a="camps.${i}.tb" value="${esc(k.tb||0)}"></td><td><input aria-label="Til og med" type="date" data-a="camps.${i}.until" value="${esc(k.until||"")}"></td><td><button class="btn alt sm" type="button" data-del="camps.${i}">Fjern</button></td></tr>`).join("");
  $("a-plans").innerHTML=d.plans.map((p,i)=>`<tr><td><input aria-label="Navn" data-a="plans.${i}.name" value="${esc(p.name)}"></td><td><input aria-label="Data" data-a="plans.${i}.data" value="${esc(p.data)}"></td><td class="num"><input aria-label="Pris per måned" type="number" step="10" min="0" data-a="plans.${i}.p" value="${esc(p.p)}"></td><td><button class="btn alt sm" type="button" data-del="plans.${i}">Fjern</button></td></tr>`).join("");
- $("a-tpls").innerHTML=d.tpls.map((t,i)=>`<div><div class="row" style="align-items:end"><div><label for="tn${i}">Navn på mal</label><input id="tn${i}" data-a="tpls.${i}.name" value="${esc(t.name)}"></div><div><button class="btn alt sm" type="button" data-del="tpls.${i}">Fjern mal</button></div></div><label for="tt${i}" style="margin-top:10px">Tekst</label><textarea id="tt${i}" data-a="tpls.${i}.text">${esc(t.text)}</textarea></div>`).join("");
  $("a-months").value=d.months.join(", ");
 }
-$("phs").innerHTML=PH.map(p=>`<code>{${p}}</code>`).join(" ");
 function setPath(o,path,val){const k=path.split(".");let x=o;for(let i=0;i<k.length-1;i++)x=x[k[i]];x[k[k.length-1]]=val;}
 $("v-admin").addEventListener("input",e=>{
  const el=e.target;
@@ -502,7 +452,6 @@ $("v-admin").addEventListener("click",e=>{
 $("add-phone").addEventListener("click",()=>{draft.phones.push({id:uid("p"),brand:"Merke",model:"Ny modell",tb:0,v:[{gb:128,p:5990}]});renderAdmin();dirty();});
 $("add-camp").addEventListener("click",()=>{draft.camps.push({id:uid("c"),on:true,name:"Ny kampanje",ph:"all",kr:500,gift:"",giftVal:0,tb:0,until:""});renderAdmin();dirty();});
 $("add-plan").addEventListener("click",()=>{draft.plans.push({id:uid("a"),name:"Nytt abonnement",data:"10 GB",p:349});renderAdmin();dirty();});
-$("add-tpl").addEventListener("click",()=>{draft.tpls.push({id:uid("t"),name:"Ny mal",text:"Hei {kunde}!\n\n{mobil} {lagring}: {totalpris}\n\nHilsen {selger}"});renderAdmin();dirty();});
 let isDirty=false;
 function dirty(){isDirty=true;$("saved").textContent="Ulagrede endringer";$("saved").style.color="var(--red)";}
 function flash(t){$("saved").style.color="";$("saved").textContent=t;}
