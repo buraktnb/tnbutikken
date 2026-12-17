@@ -1023,7 +1023,8 @@
    "tb": 0,
    "until": "2026-12-31",
    "note": "Bare i Telenorbutikken. Klokka kjøpes samtidig med en ny Samsung-mobil, og rabatten trekkes i kassen.",
-   "uk": false
+   "uk": false,
+   "typ": "ingen"
   },
   {
    "id": "k7",
@@ -1094,6 +1095,6 @@
    "p": 599
   }
  ],
- "updated": "2026-12-17T15:15:21.869048+00:00",
+ "updated": "2026-12-17T15:18:50.907837+00:00",
  "kilde": "Modeller, priser og kampanjer fra telenor.no 17.12.2026. Innbyttebonus legges inn i Admin."
 }
