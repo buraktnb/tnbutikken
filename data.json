@@ -714,6 +714,230 @@
     "bak": "13 MP",
     "front": "5 MP"
    }
+  },
+  {
+   "id": "t21",
+   "brand": "Samsung",
+   "model": "Galaxy A37",
+   "tb": 0,
+   "spar": 2000,
+   "v": [
+    {
+     "gb": 128,
+     "p": 3490
+    }
+   ],
+   "spec": {
+    "skjerm": "6,7 tommer · Super AMOLED, 120 Hz",
+    "cpu": "Exynos 1480",
+    "bak": "50 + 8 + 5 MP",
+    "front": "12 MP",
+    "batt": "5 000 mAh",
+    "vann": "IP68"
+   }
+  },
+  {
+   "id": "t22",
+   "brand": "Google",
+   "model": "Pixel 10a",
+   "tb": 0,
+   "spar": 2000,
+   "v": [
+    {
+     "gb": 128,
+     "p": 7490
+    }
+   ],
+   "spec": {
+    "skjerm": "6,3 tommer · Actua, 120 Hz",
+    "cpu": "Tensor G4",
+    "bak": "48 + 13 MP",
+    "front": "13 MP",
+    "batt": "5 100 mAh",
+    "vann": "IP68"
+   }
+  },
+  {
+   "id": "t23",
+   "brand": "Apple",
+   "model": "iPhone 16e",
+   "tb": 0,
+   "spar": 2690,
+   "v": [
+    {
+     "gb": 128,
+     "p": 7590
+    }
+   ],
+   "spec": {
+    "skjerm": "6,1 tommer · Super Retina XDR",
+    "cpu": "A18",
+    "bak": "48 MP"
+   }
+  },
+  {
+   "id": "t24",
+   "brand": "Google",
+   "model": "Pixel 9 Pro XL",
+   "tb": 0,
+   "spar": 0,
+   "v": [
+    {
+     "gb": 128,
+     "p": 14990
+    }
+   ],
+   "spec": {
+    "skjerm": "Super Actua, 120 Hz",
+    "cpu": "Tensor G4"
+   }
+  },
+  {
+   "id": "t25",
+   "brand": "Samsung",
+   "model": "Galaxy XCover 7 Pro",
+   "tb": 0,
+   "spar": 0,
+   "v": [
+    {
+     "gb": 128,
+     "p": 7290
+    }
+   ],
+   "spec": {
+    "skjerm": "6,6 tommer · LCD",
+    "bak": "50 MP",
+    "batt": "4 050 mAh (utskiftbart)",
+    "vann": "IP68"
+   }
+  },
+  {
+   "id": "t26",
+   "brand": "Samsung",
+   "model": "Galaxy Xcover 7",
+   "tb": 0,
+   "spar": 0,
+   "v": [
+    {
+     "gb": 128,
+     "p": 4390
+    }
+   ],
+   "spec": {
+    "skjerm": "6,6 tommer · LCD",
+    "bak": "50 MP",
+    "front": "5 MP",
+    "batt": "Utskiftbart",
+    "vann": "IP68"
+   }
+  },
+  {
+   "id": "t27",
+   "brand": "Doro",
+   "model": "Aurora A11 4G",
+   "tb": 0,
+   "spar": 0,
+   "v": [
+    {
+     "gb": 64,
+     "p": 2995
+    }
+   ],
+   "spec": {
+    "skjerm": "4,5 tommer · LCD",
+    "batt": "3 000 mAh"
+   }
+  },
+  {
+   "id": "t28",
+   "brand": "Doro",
+   "model": "Aurora A31 4G",
+   "tb": 0,
+   "spar": 0,
+   "v": [
+    {
+     "gb": 128,
+     "p": 3995
+    }
+   ],
+   "spec": {
+    "skjerm": "6,1 tommer · IPS",
+    "bak": "50 + 5 MP",
+    "front": "5 MP",
+    "batt": "5 000 mAh"
+   }
+  },
+  {
+   "id": "t29",
+   "brand": "Nokia",
+   "model": "3210 4G",
+   "tb": 0,
+   "spar": 0,
+   "v": [
+    {
+     "gb": 0,
+     "p": 999
+    }
+   ],
+   "spec": {
+    "skjerm": "2,4 tommer · IPS",
+    "bak": "2 MP",
+    "batt": "1 450 mAh"
+   }
+  },
+  {
+   "id": "t30",
+   "brand": "Doro",
+   "model": "Leva L31 4G",
+   "tb": 0,
+   "spar": 0,
+   "v": [
+    {
+     "gb": 0,
+     "p": 1895
+    }
+   ],
+   "spec": {
+    "skjerm": "2,8 tommer",
+    "batt": "1 150 mAh",
+    "vann": "IP54"
+   }
+  },
+  {
+   "id": "t31",
+   "brand": "Doro",
+   "model": "Leva L21 4G",
+   "tb": 0,
+   "spar": 0,
+   "v": [
+    {
+     "gb": 0,
+     "p": 1695
+    }
+   ],
+   "spec": {
+    "skjerm": "2,8 tommer",
+    "batt": "1 150 mAh",
+    "vann": "IP54"
+   }
+  },
+  {
+   "id": "t32",
+   "brand": "Doro",
+   "model": "Leva L11 4G",
+   "tb": 0,
+   "spar": 0,
+   "v": [
+    {
+     "gb": 0,
+     "p": 1395
+    }
+   ],
+   "spec": {
+    "skjerm": "2,4 tommer",
+    "batt": "1 150 mAh",
+    "vann": "IP54"
+   }
   }
  ],
  "camps": [
@@ -799,6 +1023,6 @@
    "p": 599
   }
  ],
- "updated": "2026-12-17T14:28:51.195073+00:00",
- "kilde": "Modeller og priser fra telenor.no 17.12.2026. Kampanjer og innbyttebonus legges inn i Admin."
+ "updated": "2026-12-17T14:56:39.580262+00:00",
+ "kilde": "Modeller og priser fra telenor.no 17.12.2026 (side 1 og 2). Kampanjer og innbyttebonus legges inn i Admin."
 }
