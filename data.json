@@ -622,26 +622,6 @@
    }
   },
   {
-   "id": "t19",
-   "brand": "Fairphone",
-   "model": "Fairphone (Gen. 6)",
-   "tb": 0,
-   "spar": 0,
-   "v": [
-    {
-     "gb": 256,
-     "p": 6890
-    }
-   ],
-   "spec": {
-    "skjerm": "6,3 tommer · OLED",
-    "cpu": "Snapdragon 7s Gen 3",
-    "bak": "50 + 13 MP",
-    "front": "32 MP",
-    "vann": "IP55"
-   }
-  },
-  {
    "id": "t20",
    "brand": "Doro",
    "model": "Aurora A21 4G",
@@ -743,6 +723,6 @@
    "p": 599
   }
  ],
- "updated": "2026-12-17T14:21:13.191Z",
+ "updated": "2026-12-17T14:24:39.906Z",
  "kilde": "Modeller og priser fra telenor.no 17.12.2026. Kampanjer og innbyttebonus legges inn i Admin."
 }
