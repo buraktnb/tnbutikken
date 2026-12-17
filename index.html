@@ -130,6 +130,19 @@ td a{color:var(--blue);font-weight:700;text-decoration:none}
 .det{border-top:1px solid var(--line);padding:16px 20px}
 .det table{font-size:15px}
 .det p{margin:10px 0 0;font-size:15px}
+.cmpg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.cmpc{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:20px;display:grid;gap:12px;align-content:start}
+.cmpc h2{display:flex;align-items:center;gap:12px;font-size:21px}
+.cmpc h2 span{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--sky);color:var(--blue2);font-size:16px;flex:none}
+.cmpc .pic{width:min(110px,40%);justify-self:center;margin-top:4px}
+.cmpt{width:100%;border-collapse:collapse;margin-top:24px;background:var(--card);border:1px solid var(--line);border-radius:24px;overflow:hidden;table-layout:fixed}
+.cmpt th,.cmpt td{padding:14px 18px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+.cmpt thead th{font-size:18px;background:var(--sky);color:var(--ink)}
+.cmpt tbody th{font-size:14px;font-weight:700;color:var(--blue2);width:24%}
+.cmpt tr.sec th{background:var(--lav);color:var(--ink);font-size:15px}
+.cmpt tr:last-child>*{border-bottom:0}
+.cmpt b.best{color:var(--blue2)}.cmpt s{color:var(--mut);font-size:14px;margin-left:6px}
+@media(max-width:600px){.cmpg{gap:10px}.cmpc{padding:14px;border-radius:18px}.cmpt th,.cmpt td{padding:10px 8px}.cmpt tbody th{width:30%}}
 code{background:var(--sky);border-radius:6px;padding:1px 6px;font-size:14px}
 @media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
@@ -145,6 +158,7 @@ code{background:var(--sky);border-radius:6px;padding:1px 6px;font-size:14px}
   <a class="logo" href="#priser">TN<i>BUTIKKEN</i></a>
   <nav aria-label="Hovedmeny">
     <a href="#priser" data-v="priser">Prisoversikt</a>
+    <a href="#sammenlign" data-v="sammenlign">Mobilsammenligning</a>
     <a href="#tilbud" data-v="tilbud">Lag tilbud</a>
     <a href="#admin" data-v="admin">Admin</a>
   </nav>
@@ -218,6 +232,17 @@ code{background:var(--sky);border-radius:6px;padding:1px 6px;font-size:14px}
   <div class="scroll box" style="margin-top:12px"><table id="st"><thead><tr><th>Abonnement</th><th>Data</th><th class="num">Pris per md.</th></tr></thead><tbody></tbody></table></div>
 </div>
 
+<!-- MOBILSAMMENLIGNING -->
+<div class="view" id="v-sammenlign" hidden>
+  <div class="lead"><div><h1>Mobilsammenligning</h1><p>Velg to mobiler fra prislisten og vis kunden forskjellene side om side: pris, delbetaling, kampanje og spesifikasjoner.</p></div></div>
+  <div class="cmpg">
+    <div class="cmpc"><h2><span>1</span>Mobil 1</h2><div><label for="c1-ph">Modell</label><select id="c1-ph"></select></div><div><label for="c1-gb">Lagring og pris</label><select id="c1-gb"></select></div><div class="pic" id="c1-pic"></div></div>
+    <div class="cmpc"><h2><span>2</span>Mobil 2</h2><div><label for="c2-ph">Modell</label><select id="c2-ph"></select></div><div><label for="c2-gb">Lagring og pris</label><select id="c2-gb"></select></div><div class="pic" id="c2-pic"></div></div>
+  </div>
+  <div class="scroll"><table class="cmpt" id="cmpt"></table></div>
+  <p class="note">Spesifikasjonene er eksempeldata og kan endres under Admin.</p>
+</div>
+
 <!-- ADMIN -->
 <div class="view" id="v-admin" hidden>
   <div class="lead"><div><h1>Admin</h1><p>Endre priser, innbyttebonus, kampanjer og abonnement. Alt gjelder likt i alle butikker. Trykk Lagre endringer, så bruker alle beregninger de nye tallene.</p></div></div>
@@ -233,6 +258,8 @@ code{background:var(--sky);border-radius:6px;padding:1px 6px;font-size:14px}
     <section><h2>Mobiler og priser</h2>
       <div class="scroll"><table class="stack"><thead><tr><th>Merke</th><th>Modell</th><th>Lagring</th><th class="num">Fullpris kr</th><th class="num">Fast innbyttebonus kr</th><th></th></tr></thead><tbody id="a-phones"></tbody></table></div>
       <div class="acts"><button class="btn alt sm" id="add-phone" type="button">Legg til mobil</button></div></section>
+    <section><h2>Spesifikasjoner</h2><p class="note" style="margin-top:0">Vises i Mobilsammenligning. La et felt stå tomt hvis du ikke vet verdien.</p>
+      <div class="scroll"><table class="stack"><thead><tr><th>Modell</th><th>Skjerm</th><th>Prosessor</th><th>Bakkamera</th><th>Frontkamera</th><th>Batteri</th><th>Vekt</th><th>Vanntetthet</th></tr></thead><tbody id="a-specs"></tbody></table></div></section>
     <section><h2>Kampanjer</h2><p class="note" style="margin-top:0">En kampanje kan gi rabatt, en gave og ekstra innbyttebonus. Den gjelder i alle butikker og slutter av seg selv etter datoen du setter.</p>
       <div class="scroll"><table class="stack"><thead><tr><th>Aktiv</th><th>Kampanjenavn</th><th>Gjelder</th><th class="num">Rabatt kr</th><th>Får med</th><th class="num">Verdi kr</th><th class="num">Ekstra innbyttebonus kr</th><th>Til og med</th><th></th></tr></thead><tbody id="a-camps"></tbody></table></div>
       <div class="acts"><button class="btn alt sm" id="add-camp" type="button">Legg til kampanje</button></div></section>
@@ -290,13 +317,16 @@ const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&
 const kr=n=>(Math.round(n)).toLocaleString("nb-NO").replace(/\u00a0/g," ")+",-";
 const num=v=>{const n=parseFloat(String(v).replace(",","."));return isFinite(n)&&n>0?n:0};
 const clone=o=>JSON.parse(JSON.stringify(o));
+const SPECK=[["skjerm","Skjerm"],["cpu","Prosessor"],["bak","Bakkamera"],["front","Frontkamera"],["batt","Batteri"],["vekt","Vekt"],["vann","Vanntetthet"]];
+const SPECDEF={"p10": {"skjerm": "6,9 tommer · OLED, 120 Hz", "cpu": "A20 Pro", "bak": "48 + 48 + 48 MP", "front": "18 MP", "batt": "5 000 mAh", "vekt": "233 g", "vann": "IP68"}, "p11": {"skjerm": "6,3 tommer · OLED, 120 Hz", "cpu": "A20 Pro", "bak": "48 + 48 + 48 MP", "front": "18 MP", "batt": "4 200 mAh", "vekt": "206 g", "vann": "IP68"}, "p1": {"skjerm": "6,3 tommer · OLED, 120 Hz", "cpu": "A19", "bak": "48 + 48 MP", "front": "18 MP", "batt": "3 700 mAh", "vekt": "177 g", "vann": "IP68"}, "p12": {"skjerm": "6,1 tommer · OLED, 60 Hz", "cpu": "A19", "bak": "48 MP", "front": "12 MP", "batt": "4 000 mAh", "vekt": "170 g", "vann": "IP68"}, "p13": {"skjerm": "6,1 tommer · OLED, 60 Hz", "cpu": "A18", "bak": "48 + 12 MP", "front": "12 MP", "batt": "3 561 mAh", "vekt": "170 g", "vann": "IP68"}, "p14": {"skjerm": "6,9 tommer · AMOLED, 120 Hz", "cpu": "Snapdragon 8 Elite Gen 5", "bak": "200 + 50 + 50 + 10 MP", "front": "12 MP", "batt": "5 000 mAh", "vekt": "214 g", "vann": "IP68"}, "p15": {"skjerm": "6,3 tommer · AMOLED, 120 Hz", "cpu": "Exynos 2600", "bak": "50 + 12 + 10 MP", "front": "12 MP", "batt": "4 300 mAh", "vekt": "167 g", "vann": "IP68"}, "p3": {"skjerm": "6,2 tommer · AMOLED, 120 Hz", "cpu": "Snapdragon 8 Elite", "bak": "50 + 12 + 10 MP", "front": "12 MP", "batt": "4 000 mAh", "vekt": "162 g", "vann": "IP68"}, "p16": {"skjerm": "6,9 tommer · sammenleggbar AMOLED, 120 Hz", "cpu": "Exynos 2600", "bak": "50 + 12 MP", "front": "10 MP", "batt": "4 300 mAh", "vekt": "188 g", "vann": "IP48"}, "p17": {"skjerm": "6,7 tommer · AMOLED, 120 Hz", "cpu": "Exynos 1680", "bak": "50 + 12 + 5 MP", "front": "12 MP", "batt": "5 000 mAh", "vekt": "190 g", "vann": "IP67"}, "p18": {"skjerm": "6,7 tommer · AMOLED, 120 Hz", "cpu": "Exynos 1480", "bak": "50 + 8 + 5 MP", "front": "13 MP", "batt": "5 000 mAh", "vekt": "196 g", "vann": "IP67"}, "p19": {"skjerm": "6,3 tommer · OLED, 120 Hz", "cpu": "Tensor G6", "bak": "50 + 48 + 48 MP", "front": "42 MP", "batt": "4 900 mAh", "vekt": "207 g", "vann": "IP68"}, "p20": {"skjerm": "6,3 tommer · OLED, 120 Hz", "cpu": "Tensor G6", "bak": "50 + 48 + 10,8 MP", "front": "10,5 MP", "batt": "4 900 mAh", "vekt": "204 g", "vann": "IP68"}};
+DEF.phones.forEach(p=>{p.spec=clone(SPECDEF[p.id]||{})});DEF.v=3;
 const LSK="tnbutikken.config.v1";
 const GH=(()=>{const m=/^([\w-]+)\.github\.io$/.exec(location.hostname),r=location.pathname.split("/")[1];return m&&r?{o:m[1],r}:null})();
 const ghTok=()=>ls("tnbutikken.ghtoken")||"";
 let cfg=clone(DEF),draft=null,db=null,canWrite=false,src="eksempeldata";
 
 function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
-const migrate=d=>{if((d.v|0)<2){d=clone(d);d.phones=clone(DEF.phones);d.camps=clone(DEF.camps);d.v=2;}return d};
+const migrate=d=>{if((d.v|0)<2){d=clone(d);d.phones=clone(DEF.phones);d.camps=clone(DEF.camps);d.v=2;}if((d.v|0)<3){d=clone(d);d.phones.forEach(p=>{if(!p.spec)p.spec=clone(SPECDEF[p.id]||{})});d.v=3;}d.phones.forEach(p=>{if(!p.spec||typeof p.spec!=="object")p.spec={}});return d};
 try{const s=ls(LSK);if(s)cfg=migrate(JSON.parse(s))}catch(e){}
 
 // ---------- state for the sales flow ----------
@@ -399,7 +429,7 @@ function renderPrices(){
   const tag=camps.length?`<span class="ctag">Kampanje${soon!=null?` <span>· ${dl(soon)}</span>`:""}</span>`:"";
   const strip=camps.length?`<div class="strip"><div>${camps.map(k=>`<div><b>${esc(k.gift?"Får med: "+k.gift:k.name)}</b>${k.gift&&num(k.giftVal)?` <small>verdi ${esc(kr(k.giftVal))}</small>`:""}${num(k.kr)?` <small>${esc(kr(k.kr))} i rabatt</small>`:""}${num(k.tb)?` <small>+ innbyttebonus ${esc(kr(k.tb))}</small>`:""}</div>`).join("")}</div><small>${camps.filter(k=>k.until).map(k=>"til og med "+esc(shortDate(k.until))+" · "+dl(daysLeft(k))).join("<br>")}</small></div>`:"";
   const det=pv.open[p.id]?`<div class="det"><div class="scroll"><table><thead><tr><th>Lagring</th><th class="num">Pris</th>${c.months.map(x=>`<th class="num">${x} md.</th>`).join("")}</tr></thead><tbody>${p.v.map(v=>{const pr=Math.max(0,v.p-cs);return `<tr><td>${gbs(v.gb)}</td><td class="num">${esc(kr(pr))}</td>${c.months.map(x=>`<td class="num">${esc(kr(Math.ceil(pr/x)))}/md.</td>`).join("")}</tr>`}).join("")}</tbody></table></div>${tb?`<p>Med innbytte trekkes i tillegg fra: innbyttebonus <b>${esc(kr(tb))}</b>.</p>`:""}</div>`:"";
-  return `<li class="pc"><div class="pcm"><div class="pic">${PHONE}</div><div><div class="pct"><h3>${esc(p.brand+" "+p.model)}</h3>${tag}</div><div class="chips sm" role="group" aria-label="Lagring">${p.v.map(v=>`<button type="button" class="chip" data-card="${esc(p.id)}" data-cgb="${v.gb}" aria-pressed="${v.gb===gb}">${gbs(v.gb)}</button>`).join("")}</div><div class="pp"><div><strong>${esc(kr(price))}</strong><span>Fullpris${cs?`<s>${esc(kr(va.p))}</s>`:""}</span></div><div><strong>${esc(kr(pm))}/md.</strong><span>i ${m} md.</span></div>${cs?`<em>Spar ${esc(kr(cs))}</em>`:""}</div></div><div class="pca"><button type="button" class="btn sm" data-offer="${esc(p.id)}" data-ogb="${gb}">Lag tilbud</button><button type="button" class="btn alt sm" data-det="${esc(p.id)}" aria-expanded="${!!pv.open[p.id]}">${pv.open[p.id]?"Skjul detaljer":"Vis detaljer"}</button></div></div>${strip}${det}</li>`;
+  return `<li class="pc"><div class="pcm"><div class="pic">${PHONE}</div><div><div class="pct"><h3>${esc(p.brand+" "+p.model)}</h3>${tag}</div><div class="chips sm" role="group" aria-label="Lagring">${p.v.map(v=>`<button type="button" class="chip" data-card="${esc(p.id)}" data-cgb="${v.gb}" aria-pressed="${v.gb===gb}">${gbs(v.gb)}</button>`).join("")}</div><div class="pp"><div><strong>${esc(kr(price))}</strong><span>Fullpris${cs?`<s>${esc(kr(va.p))}</s>`:""}</span></div><div><strong>${esc(kr(pm))}/md.</strong><span>i ${m} md.</span></div>${cs?`<em>Spar ${esc(kr(cs))}</em>`:""}</div></div><div class="pca"><button type="button" class="btn sm" data-offer="${esc(p.id)}" data-ogb="${gb}">Lag tilbud</button><button type="button" class="btn alt sm" data-cmp="${esc(p.id)}" data-cgb2="${gb}">Sammenlign</button><button type="button" class="btn alt sm" data-det="${esc(p.id)}" aria-expanded="${!!pv.open[p.id]}">${pv.open[p.id]?"Skjul detaljer":"Vis detaljer"}</button></div></div>${strip}${det}</li>`;
  }).join("")||`<li class="pc"><div class="pcm" style="display:block">Ingen modeller passer søket.</div></li>`;
  $("st").tBodies[0].innerHTML=c.plans.map(p=>`<tr><td>${esc(p.name)}</td><td>${esc(p.data)}</td><td class="num">${esc(kr(p.p))}</td></tr>`).join("");
 }
@@ -410,6 +440,7 @@ $("v-priser").addEventListener("click",e=>{
  else if(b.dataset.brand)pv.brand=b.dataset.brand;
  else if(b.dataset.card)pv.sel[b.dataset.card]=+b.dataset.cgb;
  else if(b.dataset.det)pv.open[b.dataset.det]=!pv.open[b.dataset.det];
+ else if(b.dataset.cmp){cmp[0]={ph:b.dataset.cmp,gb:+b.dataset.cgb2};if(cmp[1].ph===b.dataset.cmp)cmp[1]={};ls("tnbutikken.cmp",JSON.stringify(cmp));location.hash="sammenlign";return;}
  else if(b.dataset.offer){st.phone=b.dataset.offer;st.gb=+b.dataset.ogb;st.months=pv.split;location.hash="tilbud";return;}
  else return;
  renderPrices();
@@ -420,12 +451,13 @@ const uid=p=>p+Math.random().toString(36).slice(2,8);
 function renderAdmin(){
  const d=draft;
  $("a-phones").innerHTML=d.phones.map((p,i)=>p.v.map((v,j)=>`<tr>${j===0?`<td><input aria-label="Merke" data-a="phones.${i}.brand" value="${esc(p.brand)}"></td><td><input aria-label="Modell" data-a="phones.${i}.model" value="${esc(p.model)}"></td>`:`<td></td><td></td>`}<td><select aria-label="Lagring" data-a="phones.${i}.v.${j}.gb" data-n="1">${[64,128,256,512,1024].map(g=>`<option value="${g}"${g===v.gb?" selected":""}>${gbs(g)}</option>`).join("")}</select></td><td class="num"><input aria-label="Fullpris" type="number" step="10" min="0" data-a="phones.${i}.v.${j}.p" value="${esc(v.p)}"></td><td class="num">${j===0?`<input aria-label="Innbyttebonus" type="number" step="50" min="0" data-a="phones.${i}.tb" value="${esc(p.tb)}">`:""}</td><td>${j===0?`<button class="btn alt sm" type="button" data-add-v="${i}">+ lagring</button> <button class="btn alt sm" type="button" data-del="phones.${i}">Fjern</button>`:`<button class="btn alt sm" type="button" data-del="phones.${i}.v.${j}">Fjern</button>`}</td></tr>`).join("")).join("");
+ $("a-specs").innerHTML=d.phones.map((p,i)=>`<tr><td>${esc(p.brand+" "+p.model)}</td>${SPECK.map(([k,l])=>`<td><input aria-label="${l} for ${esc(p.model)}" data-a="phones.${i}.spec.${k}" value="${esc((p.spec||{})[k]||"")}"></td>`).join("")}</tr>`).join("");
  const phOpts=sel=>`<option value="all"${sel==="all"?" selected":""}>Alle mobiler</option>`+[...new Set(d.phones.map(p=>p.brand))].map(b=>`<option value="brand:${esc(b)}"${sel==="brand:"+b?" selected":""}>Alle ${esc(b)}</option>`).join("")+d.phones.map(p=>`<option value="${esc(p.id)}"${p.id===sel?" selected":""}>${esc(p.brand+" "+p.model)}</option>`).join("");
  $("a-camps").innerHTML=d.camps.map((k,i)=>`<tr><td><input type="checkbox" aria-label="Aktiv" data-a="camps.${i}.on"${k.on?" checked":""}></td><td><input aria-label="Kampanjenavn" data-a="camps.${i}.name" value="${esc(k.name)}"></td><td><select aria-label="Gjelder" data-a="camps.${i}.ph">${phOpts(k.ph)}</select></td><td class="num"><input aria-label="Rabatt" type="number" step="50" min="0" data-a="camps.${i}.kr" value="${esc(k.kr)}"></td><td><input aria-label="Får med" data-a="camps.${i}.gift" value="${esc(k.gift||"")}" placeholder="Ingen gave"></td><td class="num"><input aria-label="Gaveverdi" type="number" step="10" min="0" data-a="camps.${i}.giftVal" value="${esc(k.giftVal||0)}"></td><td class="num"><input aria-label="Ekstra innbyttebonus" type="number" step="50" min="0" data-a="camps.${i}.tb" value="${esc(k.tb||0)}"></td><td><input aria-label="Til og med" type="date" data-a="camps.${i}.until" value="${esc(k.until||"")}"></td><td><button class="btn alt sm" type="button" data-del="camps.${i}">Fjern</button></td></tr>`).join("");
  $("a-plans").innerHTML=d.plans.map((p,i)=>`<tr><td><input aria-label="Navn" data-a="plans.${i}.name" value="${esc(p.name)}"></td><td><input aria-label="Data" data-a="plans.${i}.data" value="${esc(p.data)}"></td><td class="num"><input aria-label="Pris per måned" type="number" step="10" min="0" data-a="plans.${i}.p" value="${esc(p.p)}"></td><td><button class="btn alt sm" type="button" data-del="plans.${i}">Fjern</button></td></tr>`).join("");
  $("a-months").value=d.months.join(", ");
 }
-function setPath(o,path,val){const k=path.split(".");let x=o;for(let i=0;i<k.length-1;i++)x=x[k[i]];x[k[k.length-1]]=val;}
+function setPath(o,path,val){const k=path.split(".");let x=o;for(let i=0;i<k.length-1;i++){if(x[k[i]]==null||typeof x[k[i]]!=="object")x[k[i]]={};x=x[k[i]];}x[k[k.length-1]]=val;}
 $("v-admin").addEventListener("input",e=>{
  const el=e.target;
  if(el.id==="a-months"){draft.months=el.value.split(/[,\s]+/).map(Number).filter(n=>n>0&&n<=60);dirty();return;}
@@ -440,7 +472,7 @@ $("v-admin").addEventListener("click",e=>{
   if(x.length<=1){$("saved").textContent="Det må være minst én igjen.";return;}x.splice(idx,1);renderAdmin();dirty();}
  if(b.dataset.addV){const p=draft.phones[+b.dataset.addV];const last=p.v[p.v.length-1];p.v.push({gb:Math.min(1024,last.gb*2),p:last.p+1500});renderAdmin();dirty();}
 });
-$("add-phone").addEventListener("click",()=>{draft.phones.push({id:uid("p"),brand:"Merke",model:"Ny modell",tb:0,v:[{gb:128,p:5990}]});renderAdmin();dirty();});
+$("add-phone").addEventListener("click",()=>{draft.phones.push({id:uid("p"),brand:"Merke",model:"Ny modell",tb:0,spec:{},v:[{gb:128,p:5990}]});renderAdmin();dirty();});
 $("add-camp").addEventListener("click",()=>{draft.camps.push({id:uid("c"),on:true,name:"Ny kampanje",ph:"all",kr:500,gift:"",giftVal:0,tb:0,until:""});renderAdmin();dirty();});
 $("add-plan").addEventListener("click",()=>{draft.plans.push({id:uid("a"),name:"Nytt abonnement",data:"10 GB",p:349});renderAdmin();dirty();});
 let isDirty=false;
@@ -570,15 +602,54 @@ $("imp").addEventListener("change",e=>{
 $("imp").addEventListener("click",e=>{if(e.target.id==="i-apply")applyImport();if(e.target.id==="i-cancel")resetImport();});
 
 // ---------- routing ----------
-const leads={};for(const x of["tilbud","priser","admin"])leads[x]=$("v-"+x).querySelector(".lead");
+// ---------- mobilsammenligning ----------
+let cmp=(()=>{try{return JSON.parse(ls("tnbutikken.cmp")||"null")}catch(e){return null}})()||[{},{}];
+function fixCmp(){
+ const ps=cfg.phones;cmp.forEach((c,i)=>{let p=ps.find(x=>x.id===c.ph);if(!p){p=ps[Math.min(i,ps.length-1)];c.ph=p?.id}if(p&&!p.v.find(v=>v.gb===c.gb))c.gb=p.v[0].gb;});
+}
+function cmpInfo(c){
+ const p=cfg.phones.find(x=>x.id===c.ph);if(!p)return null;
+ const va=p.v.find(v=>v.gb===c.gb)||p.v[0],camps=campsFor(p),cs=camps.reduce((a,k)=>a+num(k.kr),0);
+ return {p,va,camps,cs,price:Math.max(0,va.p-cs),tb:tbFor(p,camps)};
+}
+function renderCmp(){
+ fixCmp();
+ cmp.forEach((c,i)=>{const n=i+1;
+  $("c"+n+"-ph").innerHTML=cfg.phones.map(p=>`<option value="${esc(p.id)}">${esc(p.brand+" "+p.model)}</option>`).join("");$("c"+n+"-ph").value=c.ph;
+  const p=cfg.phones.find(x=>x.id===c.ph),cs=p?campsFor(p).reduce((a,k)=>a+num(k.kr),0):0;
+  $("c"+n+"-gb").innerHTML=(p?p.v:[]).map(v=>`<option value="${v.gb}">${gbs(v.gb)} – ${esc(kr(Math.max(0,v.p-cs)))}</option>`).join("");$("c"+n+"-gb").value=c.gb;
+  $("c"+n+"-pic").innerHTML=PHONE;});
+ const A=cmpInfo(cmp[0]),B=cmpInfo(cmp[1]);if(!A||!B){$("cmpt").innerHTML="";return}
+ const lo=(a,b,f)=>[f(a)<f(b),f(b)<f(a)];
+ const row=(l,a,b,best=[0,0])=>`<tr><th scope="row">${l}</th><td>${best[0]?`<b class="best">${a}</b>`:a}</td><td>${best[1]?`<b class="best">${b}</b>`:b}</td></tr>`;
+ const camp=x=>x.camps.length?x.camps.map(k=>esc([num(k.kr)?k.name+": "+kr(k.kr)+" i rabatt":"",k.gift?"Får med "+k.gift+(num(k.giftVal)?" (verdi "+kr(k.giftVal)+")":""):"",num(k.tb)?kr(k.tb)+" ekstra i innbyttebonus":""].filter(Boolean).join(" · ")||k.name)+(k.until?` <small>t.o.m. ${esc(shortDate(k.until))}</small>`:"")).join("<br>"):"Ingen kampanje nå";
+ const pr=x=>`${esc(kr(x.price))}${x.cs?`<s>${esc(kr(x.va.p))}</s>`:""}`;
+ let h=`<thead><tr><th></th><th scope="col">${esc(A.p.brand+" "+A.p.model+" "+gbs(A.va.gb))}</th><th scope="col">${esc(B.p.brand+" "+B.p.model+" "+gbs(B.va.gb))}</th></tr></thead><tbody>`;
+ h+=row("Pris",pr(A),pr(B),lo(A,B,x=>x.price));
+ for(const m of cfg.months)h+=row("Delbetaling "+m+" md.",esc(kr(Math.ceil(A.price/m)))+"/md.",esc(kr(Math.ceil(B.price/m)))+"/md.",lo(A,B,x=>x.price));
+ h+=row("Kampanje",camp(A),camp(B));
+ h+=row("Innbyttebonus",A.tb?esc(kr(A.tb)):"–",B.tb?esc(kr(B.tb)):"–",lo(B,A,x=>x.tb));
+ h+=`<tr class="sec"><th colspan="3">Spesifikasjoner</th></tr>`;
+ for(const[k,l]of SPECK)h+=row(l,esc(A.p.spec?.[k]||"–"),esc(B.p.spec?.[k]||"–"));
+ h+=`<tr><th></th><td><button type="button" class="btn sm" data-cmpoffer="0">Lag tilbud</button></td><td><button type="button" class="btn sm" data-cmpoffer="1">Lag tilbud</button></td></tr></tbody>`;
+ $("cmpt").innerHTML=h;
+}
+for(const n of[1,2]){
+ $("c"+n+"-ph").addEventListener("change",e=>{cmp[n-1].ph=e.target.value;cmp[n-1].gb=0;ls("tnbutikken.cmp",JSON.stringify(cmp));renderCmp();});
+ $("c"+n+"-gb").addEventListener("change",e=>{cmp[n-1].gb=+e.target.value;ls("tnbutikken.cmp",JSON.stringify(cmp));renderCmp();});
+}
+$("cmpt").addEventListener("click",e=>{const b=e.target.closest("[data-cmpoffer]");if(!b)return;const c=cmp[+b.dataset.cmpoffer];st.phone=c.ph;st.gb=c.gb;location.hash="tilbud";});
+
+const leads={};for(const x of["tilbud","priser","admin","sammenlign"])leads[x]=$("v-"+x).querySelector(".lead");
 function route(){
- const v=["tilbud","priser","admin"].includes(location.hash.slice(1))?location.hash.slice(1):"priser";
+ const v=["tilbud","priser","admin","sammenlign"].includes(location.hash.slice(1))?location.hash.slice(1):"priser";
  $("herobox").replaceChildren(leads[v]);
- for(const x of["tilbud","priser","admin"])$("v-"+x).hidden=x!==v;
+ for(const x of["tilbud","priser","admin","sammenlign"])$("v-"+x).hidden=x!==v;
  document.querySelectorAll("nav a").forEach(a=>{if(a.dataset.v===v)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
  if(v==="admin"){if(!draft||!isDirty)draft=clone(cfg);renderAdmin();}
  if(v==="priser")renderPrices();
  if(v==="tilbud")renderForm();
+ if(v==="sammenlign")renderCmp();
 }
 addEventListener("hashchange",route);
 function showSrc(){$("src").textContent=cfg.updated?"Sist endret "+new Date(cfg.updated).toLocaleString("nb-NO",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"})+".":"";}
@@ -595,7 +666,7 @@ function applyRemote(d){
  cfg=migrate(clone(d));ls(LSK,JSON.stringify(cfg));showSrc();
  const v=location.hash.slice(1);
  if(v==="admin"){if(!isDirty){draft=clone(cfg);renderAdmin();}}
- else if(v==="tilbud")renderForm();else renderPrices();
+ else if(v==="tilbud")renderForm();else if(v==="sammenlign")renderCmp();else renderPrices();
 }
 async function ghLoad(){
  if(!GH)return;
@@ -640,7 +711,7 @@ if(GH){
    cfg=migrate(clone(d));ls(LSK,JSON.stringify(cfg));showSrc();
    const v=location.hash.slice(1);
    if(v==="admin"){if(!isDirty){draft=clone(cfg);renderAdmin();}}
-   else if(v==="tilbud")renderForm();else renderPrices();
+   else if(v==="tilbud")renderForm();else if(v==="sammenlign")renderCmp();else renderPrices();
   },e=>{clearTimeout(tm)});
  }catch(e){}
 })();
