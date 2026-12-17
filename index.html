@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TNBUTIKKEN</title>
+<meta name="claude:search" content="TNBUTIKKEN er et internt salgsverktøy for mobilbutikker. Selgeren velger butikk og mobil, beregner pris med innbytte, sammenligner kundens nåværende og nye månedspris og kopierer et ferdig kundetilbud. En adminside lar salgssjefen endre priser, kampanjer, butikkbonuser og tilbudsmaler. Ligner en prisoversikt og innbyttekalkulator for butikkselgere.">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#07072e);--ink:light-dark(#08083a,#eef0ff);--mut:light-dark(#4a4a6a,#b4b6d6);--blue:light-dark(#1a1aff,#7c7cff);--blue2:light-dark(#0000c8,#a3a3ff);--cyan:#19aaf8;--sky:light-dark(#e8fefe,#0c1550);--lav:light-dark(#efeffd,#14145a);--line:light-dark(#dcdcec,#26266a);--card:light-dark(#fff,#0d0d40);--ok:light-dark(#00804a,#5fe0a6)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.5 "Telenor Evolution",Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:700;line-height:1.1;margin:0}
+h1{font:800 clamp(34px,5vw,56px)/1.02 "Telenor Evolution Slanted","Telenor Evolution",system-ui,sans-serif;letter-spacing:-.01em}
+h2{font-size:24px}h3{font-size:19px}
+.band{padding-left:max(4vw,16px);padding-right:max(4vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+header{background:var(--bg);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:4px 24px;padding-block:8px}
+.logo{font:800 24px/1 "Telenor Evolution Slanted","Telenor Evolution",sans-serif;margin-right:auto;color:var(--ink);text-decoration:none;padding:10px 0}
+.logo i{font-style:normal;color:var(--cyan)}
+nav{display:flex;gap:6px;flex-wrap:wrap}
+nav a{color:var(--ink);text-decoration:none;padding:10px 12px;font-weight:500;min-height:44px;display:inline-flex;align-items:center;border-bottom:2px solid transparent}
+nav a:hover{color:var(--blue)}
+nav a[aria-current=page]{border-bottom-color:var(--cyan)}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.hero{background:var(--sky)}
+.hero .wrap{padding-block:clamp(28px,5vw,56px) clamp(24px,4vw,44px)}
+.demo{display:inline-block;background:var(--card);color:var(--blue2);font-weight:700;font-size:14px;padding:4px 10px;margin-bottom:14px}
+.demo span{font-weight:400;color:var(--mut)}
+main{padding-block:28px 56px}
+.view[hidden]{display:none}
+.lead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px}
+.lead p{margin:12px 0 0;color:var(--ink);max-width:56ch;font-size:18px}
+.grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:28px;align-items:start}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
+.step{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:22px clamp(16px,3vw,28px) 24px;margin-bottom:18px}
+.step h2{display:flex;gap:12px;align-items:center;margin-bottom:16px}
+.step h2 span{font:700 15px/1 "Telenor Evolution",sans-serif;background:var(--sky);color:var(--blue2);border-radius:50%;width:32px;height:32px;display:inline-grid;place-items:center;flex:none}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px}
+label{display:block;font-size:15px;font-weight:500;margin-bottom:6px}
+label small{font-weight:400;color:var(--mut)}
+input,select,textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--card);border:1px solid #8a8aa8;border-radius:12px;padding:10px 14px;width:100%;min-height:48px}
+input:hover,select:hover{border-color:var(--blue)}
+textarea{min-height:180px;line-height:1.5;resize:vertical}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid #8a8aa8;background:var(--card);border-radius:999px;padding:8px 18px;min-height:48px;font:inherit;font-weight:500;color:var(--ink);cursor:pointer}
+.chip[aria-pressed=true]{background:var(--blue);color:#fff;border-color:var(--blue)}
+button{font:inherit}
+.btn{background:var(--blue);color:#fff;border:0;border-radius:999px;padding:12px 26px;font-weight:700;min-height:48px;cursor:pointer}
+.btn:hover{background:var(--blue2)}
+.btn.alt{background:var(--lav);color:var(--blue2)}
+.btn.alt:hover{background:var(--sky)}
+.btn.sm{padding:6px 14px;min-height:40px;font-size:15px;font-weight:500}
+.note{font-size:15px;color:var(--mut);margin:10px 0 0}
+.calc{position:sticky;top:12px;background:var(--ink);color:var(--bg);border-radius:24px;padding:26px}
+@media(max-width:860px){.calc{position:static}}
+.calc h2{margin-bottom:12px}
+.calc .note{color:inherit;opacity:.75}
+.ln{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid color-mix(in srgb,currentColor 22%,transparent);font-size:16px}
+.ln b{white-space:nowrap}.ln.neg b{color:#7ee0ff}
+.big{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:20px 0 8px}
+.big div{font-size:15px;opacity:.85}
+.big strong{display:block;font:800 clamp(28px,3.6vw,38px)/1.1 "Telenor Evolution Slanted","Telenor Evolution",sans-serif;white-space:nowrap;opacity:1}
+.cmp{margin-top:20px;background:var(--bg);color:var(--ink);border-radius:16px;padding:16px 18px}
+.bar{display:grid;grid-template-columns:7em minmax(0,1fr) auto;gap:10px;align-items:center;margin:9px 0;font-size:15px}
+.bar i{display:block;height:24px;border-radius:999px;background:#b9b9d6}
+.bar.new i{background:var(--blue)}
+.bar b{white-space:nowrap}
+.verdict{margin-top:10px;font-weight:700;font-size:18px}
+.verdict.save{color:var(--ok)}
+.offer{white-space:pre-wrap;background:var(--sky);border-radius:16px;padding:18px;font-size:16px;max-height:420px;overflow:auto}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px;align-items:center}
+.flash{color:var(--ok);font-weight:500;font-size:15px}
+table{border-collapse:collapse;width:100%;font-size:16px}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
+th{font-size:14px;color:var(--mut);font-weight:500}
+td.num,th.num{text-align:right;white-space:nowrap}
+tbody tr:hover{background:var(--lav)}
+td a{color:var(--blue);font-weight:700;text-decoration:none}
+.scroll{overflow-x:auto}
+.box{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:8px clamp(12px,2vw,20px) 12px}
+.tag{display:inline-block;background:var(--sky);color:var(--blue2);font-size:13px;font-weight:700;padding:2px 8px;margin-left:8px;white-space:nowrap}
+.adm{display:grid;gap:22px}
+.adm>section{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:22px clamp(16px,3vw,28px)}
+.adm h2{margin-bottom:6px}
+.adm td input,.adm td select{min-height:42px;padding:6px 10px}
+.adm td input[type=number]{max-width:130px;text-align:right}
+.adm td input[type=checkbox]{width:22px;height:22px;min-height:0;accent-color:var(--blue)}
+#i-map{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-top:14px}
+.ichg td:first-child{white-space:nowrap}
+.ichg .up{color:var(--red,#c00)}.ichg .dn{color:var(--ok)}
+.ichg .nw{color:var(--blue2);font-weight:700}
+.savebar{position:sticky;bottom:0;background:var(--bg);border-top:1px solid var(--line);padding:12px 0;display:flex;flex-wrap:wrap;gap:10px;align-items:center;z-index:2}
+.tip{background:var(--card);border-radius:16px;padding:14px 18px;max-width:420px;font-size:15px;margin:0}
+.tools{display:flex;flex-wrap:wrap;gap:14px 18px;align-items:end;margin-bottom:22px}
+.tools .srch{flex:1 1 280px}.tools select{min-width:170px}
+.cnt{display:flex;flex-wrap:wrap;gap:8px}
+.cnt span{background:var(--lav);color:var(--ink);border-radius:999px;padding:10px 16px;font-size:15px;white-space:nowrap}
+.cnt span.c{background:var(--sky);color:var(--blue2);font-weight:700}
+.pl{display:grid;grid-template-columns:220px minmax(0,1fr);gap:24px;align-items:start}
+.brands{display:flex;flex-direction:column;gap:4px;position:sticky;top:12px}
+.brands button{display:flex;justify-content:space-between;gap:8px;text-align:left;background:none;border:0;border-radius:12px;padding:12px 14px;min-height:48px;color:var(--ink);font-weight:500;cursor:pointer}
+.brands button span{color:var(--mut);font-weight:400}
+.brands button:hover{background:var(--lav)}
+.brands button[aria-pressed=true]{background:var(--ink);color:var(--bg)}.brands button[aria-pressed=true] span{color:inherit;opacity:.75}
+@media(max-width:760px){.pl{grid-template-columns:minmax(0,1fr)}.brands{flex-direction:row;flex-wrap:wrap;position:static}.brands button{border:1px solid var(--line);border-radius:999px;padding:8px 16px}}
+.cards{list-style:none;margin:0;padding:0;display:grid;gap:16px}
+.pc{background:var(--card);border:1px solid var(--line);border-radius:24px;overflow:hidden}
+.pcm{display:grid;grid-template-columns:88px minmax(0,1fr) auto;gap:18px;padding:18px 20px;align-items:center}
+@media(max-width:600px){.pcm{grid-template-columns:56px minmax(0,1fr)}.pca{grid-column:1/-1}}
+.pic{background:var(--sky);border-radius:16px;aspect-ratio:3/4;display:grid;place-items:center}
+.pic svg{width:56%;height:auto}
+.pct{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin-bottom:8px}
+.pct h3{font-size:20px}
+.ctag{background:var(--sky);color:var(--blue2);font-size:14px;font-weight:700;padding:3px 10px;white-space:nowrap}
+.ctag span{font-weight:400}
+.chips.sm .chip{min-height:36px;padding:4px 12px;font-size:14px}
+.pp{display:flex;flex-wrap:wrap;gap:6px 26px;align-items:end;margin-top:10px}
+.pp strong{display:block;font-size:24px;font-weight:700;line-height:1.1;white-space:nowrap}
+.pp span{font-size:14px;color:var(--mut)}
+.pp s{color:var(--mut);font-size:14px;margin-left:6px}
+.pp em{font-style:normal;background:var(--ok);color:#fff;border-radius:999px;padding:3px 10px;font-size:14px;font-weight:700;align-self:center}
+.pca{display:flex;flex-direction:column;gap:8px}
+@media(max-width:600px){.pca{flex-direction:row}}
+.strip{background:var(--sky);padding:12px 20px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 16px;font-size:15px}
+.strip b{color:var(--blue2)}
+.strip small{color:var(--mut);font-size:14px}
+.det{border-top:1px solid var(--line);padding:16px 20px}
+.det table{font-size:15px}
+.det p{margin:10px 0 0;font-size:15px}
+code{background:var(--sky);border-radius:6px;padding:1px 6px;font-size:14px}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+<script src="teams.min.js"></script>
+<script>if(window.parent!==window&&window.microsoftTeams){microsoftTeams.app.initialize().then(()=>microsoftTeams.app.notifySuccess()).catch(()=>{});}</script>
+</head>
+<body>
+<header class="band"><div class="wrap">
+  <a class="logo" href="#priser">TN<i>BUTIKKEN</i></a>
+  <nav aria-label="Hovedmeny">
+    <a href="#priser" data-v="priser">Prisoversikt</a>
+    <a href="#tilbud" data-v="tilbud">Lag tilbud</a>
+    <a href="#admin" data-v="admin">Admin</a>
+  </nav>
+</div></header>
+
+<div class="hero band"><div class="wrap"><div class="demo">Eksempelpriser <span>Alle priser, kampanjer og bonuser er oppdiktet for demoen. <span id="src"></span></span></div><div id="herobox"></div></div></div>
+<main class="band"><div class="wrap">
+
+<!-- LAG TILBUD -->
+<div class="view" id="v-tilbud" hidden>
+  <div class="lead">
+    <div><h1>Nytt tilbud til kunden</h1><p>Velg mobil, regn ut innbytte, sammenlign med det kunden betaler i dag og kopier et ferdig tilbud.</p></div>
+    <button class="btn alt" id="reset" type="button">Ny kunde</button>
+  </div>
+  <div class="grid">
+    <div>
+      <div class="step"><h2><span>1</span>Hvilken mobil vil kunden ha?</h2>
+        <div class="row">
+          <div><label for="f-store">Butikk</label><select id="f-store"></select></div>
+          <div><label for="f-seller">Selger</label><input id="f-seller" placeholder="Ditt navn" autocomplete="name"></div>
+        </div>
+        <div class="row" style="margin-top:14px">
+          <div><label for="f-phone">Ny mobil</label><select id="f-phone"></select></div>
+          <div><label>Lagring</label><div class="chips" id="f-gb" role="group" aria-label="Lagring"></div></div>
+        </div>
+        <p class="note" id="campnote"></p>
+      </div>
+
+      <div class="step"><h2><span>2</span>Har kunden en mobil å bytte inn?</h2>
+        <div class="row">
+          <div><label for="f-tradein">Innbytteverdi gammel mobil <small>kr</small></label><input id="f-tradein" type="number" inputmode="numeric" min="0" step="100" placeholder="0"></div>
+          <div><label for="f-months">Nedbetalingstid</label><select id="f-months"></select></div>
+        </div>
+        <p class="note" id="bonusnote"></p>
+      </div>
+
+      <div class="step"><h2><span>3</span>Hva betaler kunden i dag?</h2>
+        <div class="row">
+          <div><label for="f-cursub">Abonnement i dag <small>kr/md.</small></label><input id="f-cursub" type="number" inputmode="numeric" min="0" placeholder="0"></div>
+          <div><label for="f-curphone">Avbetaling mobil i dag <small>kr/md.</small></label><input id="f-curphone" type="number" inputmode="numeric" min="0" placeholder="0"></div>
+        </div>
+        <div style="margin-top:14px"><label for="f-plan">Nytt abonnement</label><select id="f-plan"></select></div>
+      </div>
+
+      <div class="step"><h2><span>4</span>Tilbudet er klart</h2>
+        <div class="row">
+          <div><label for="f-cust">Kundens navn <small>valgfritt</small></label><input id="f-cust" autocomplete="off"></div>
+          <div><label for="f-tpl">Tilbudsmal</label><select id="f-tpl"></select></div>
+        </div>
+        <div class="offer" id="offer" style="margin-top:14px" aria-live="polite"></div>
+        <div class="acts"><button class="btn" id="copy" type="button">Kopier tilbud</button><span class="flash" id="copied" role="status"></span></div>
+      </div>
+    </div>
+
+    <aside class="calc" aria-label="Beregning">
+      <h2>Din beregning</h2>
+      <div id="lines"></div>
+      <div class="big">
+        <div>Ny totalpris mobil<strong id="o-total">–</strong></div>
+        <div id="o-mlab">Mobil per måned<strong id="o-pm">–</strong></div>
+      </div>
+      <div class="cmp">
+        <h3>Per måned, i dag og nytt</h3>
+        <div id="bars"></div>
+        <div class="verdict" id="verdict"></div>
+      </div>
+      <p class="note">Beregningen er veiledende. Endelig innbytteverdi settes etter vurdering av mobilen.</p>
+    </aside>
+  </div>
+</div>
+
+<!-- PRISOVERSIKT -->
+<div class="view" id="v-priser">
+  <div class="lead"><div><h1>Mobiltelefoner</h1><p>Fullpris og pris per måned for hver lagringsstørrelse. Kampanjer viser hva kunden får med og hvor lenge tilbudet varer.</p></div>
+  <p class="tip"><b>Husk butikkbonus.</b> Den gjelder bare i din butikk og kommer i tillegg til innbyttebonusen når kunden bytter inn en mobil.</p></div>
+  <div class="tools">
+    <div class="srch"><label for="q">Søk etter modell</label><input id="q" type="search" placeholder="For eksempel iPhone 17 eller Galaxy S26"></div>
+    <div><label>Nedbetaling</label><div class="chips" id="p-split" role="group" aria-label="Nedbetalingstid"></div></div>
+    <div><label for="p-store">Din butikk</label><select id="p-store"></select></div>
+    <div class="cnt" id="p-cnt"></div>
+  </div>
+  <div class="pl">
+    <nav class="brands" id="p-brands" aria-label="Merke"></nav>
+    <ul class="cards" id="p-list"></ul>
+  </div>
+  <h2 style="margin-top:40px">Abonnement</h2>
+  <div class="scroll box" style="margin-top:12px"><table id="st"><thead><tr><th>Abonnement</th><th>Data</th><th class="num">Pris per md.</th></tr></thead><tbody></tbody></table></div>
+</div>
+
+<!-- ADMIN -->
+<div class="view" id="v-admin" hidden>
+  <div class="lead"><div><h1>Admin</h1><p>Endre butikkbonus, priser, kampanjer, abonnement og tilbudsmaler. Trykk Lagre endringer, så bruker alle nye tilbud de nye tallene.</p></div></div>
+  <div class="adm">
+    <section id="imp"><h2>Importer prisfil</h2>
+      <p class="note" style="margin-top:0">Last opp prisfilen du får på e-post (Excel eller CSV), eller lim inn rader du har kopiert fra Excel. Du ser alle endringer før noe blir lagret.</p>
+      <div class="row" style="margin-top:12px"><div><label for="i-file">Prisfil</label><input id="i-file" type="file" accept=".xlsx,.xls,.xlsm,.csv,.txt"></div><div id="i-sheetbox" hidden><label for="i-sheet">Ark i filen</label><select id="i-sheet"></select></div></div>
+      <details style="margin-top:12px"><summary style="cursor:pointer;font-weight:500;min-height:44px;display:flex;align-items:center">Eller lim inn fra Excel</summary><label for="i-paste">Marker radene i Excel, med overskriftsraden, kopier og lim inn her</label><textarea id="i-paste" style="min-height:120px"></textarea><div class="acts"><button class="btn alt sm" id="i-read" type="button">Les inn</button></div></details>
+      <p class="flash" id="i-msg" role="status"></p>
+      <div id="i-map"></div>
+      <div id="i-prev"></div>
+    </section>
+    <section><h2>Butikker og butikkbonus</h2><p class="note" style="margin-top:0">Butikkbonusen er en ekstra innbyttebonus som bare gjelder i den butikken. Den trekkes fra mobilprisen når kunden leverer inn en gammel mobil.</p>
+      <div class="scroll"><table class="stack"><thead><tr><th>Butikk</th><th class="num">Butikkbonus kr</th></tr></thead><tbody id="a-stores"></tbody></table></div></section>
+    <section><h2>Mobiler og priser</h2>
+      <div class="scroll"><table class="stack"><thead><tr><th>Merke</th><th>Modell</th><th>Lagring</th><th class="num">Fullpris kr</th><th class="num">Fast innbyttebonus kr</th><th></th></tr></thead><tbody id="a-phones"></tbody></table></div>
+      <div class="acts"><button class="btn alt sm" id="add-phone" type="button">Legg til mobil</button></div></section>
+    <section><h2>Kampanjer</h2><p class="note" style="margin-top:0">En kampanje kan gi rabatt, en gave og ekstra innbyttebonus. Den gjelder i alle butikker og slutter av seg selv etter datoen du setter.</p>
+      <div class="scroll"><table class="stack"><thead><tr><th>Aktiv</th><th>Kampanjenavn</th><th>Gjelder</th><th class="num">Rabatt kr</th><th>Får med</th><th class="num">Verdi kr</th><th class="num">Ekstra innbyttebonus kr</th><th>Til og med</th><th></th></tr></thead><tbody id="a-camps"></tbody></table></div>
+      <div class="acts"><button class="btn alt sm" id="add-camp" type="button">Legg til kampanje</button></div></section>
+    <section><h2>Abonnement</h2>
+      <div class="scroll"><table class="stack"><thead><tr><th>Navn</th><th>Data</th><th class="num">Pris kr/md.</th><th></th></tr></thead><tbody id="a-plans"></tbody></table></div>
+      <div class="acts"><button class="btn alt sm" id="add-plan" type="button">Legg til abonnement</button></div></section>
+    <section><h2>Tilbudsmaler</h2>
+      <p class="note" style="margin-top:0">Feltene i krøllparentes fylles inn automatisk: <span id="phs"></span></p>
+      <div id="a-tpls" class="adm" style="gap:18px;margin-top:12px"></div>
+      <div class="acts"><button class="btn alt sm" id="add-tpl" type="button">Legg til mal</button></div></section>
+    <section><h2>Nedbetalingstider</h2>
+      <div style="max-width:320px"><label for="a-months">Måneder, skilt med komma</label><input id="a-months"></div></section>
+    <div class="savebar"><button class="btn" id="save" type="button">Lagre endringer</button><button class="btn alt" id="undo" type="button">Angre ulagrede endringer</button><button class="btn alt" id="restore" type="button">Tilbakestill til eksempeldata</button><span class="flash" id="saved" role="status"></span></div>
+  </div>
+</div>
+
+</div></main>
+
+<script>
+{
+const DEF={
+ v:2,
+ months:[24,36],
+ stores:["Butikk 1","Butikk 2","Butikk 3","Butikk 4","Butikk 5","Butikk 6","Butikk 7","Butikk 8","Butikk 9","Butikk 10","Butikk 11","Butikk 12"].map((n,i)=>({id:"s"+(i+1),name:n,bonus:[500,0,1000,500,0,750,0,500,1000,0,250,500][i]})),
+ phones:[
+  {id:"p10",brand:"Apple",model:"iPhone 18 Pro Max",tb:1000,v:[{gb:256,p:17990},{gb:512,p:20490},{gb:1024,p:22990}]},
+  {id:"p11",brand:"Apple",model:"iPhone 18 Pro",tb:1000,v:[{gb:256,p:15990},{gb:512,p:18490},{gb:1024,p:20990}]},
+  {id:"p1",brand:"Apple",model:"iPhone 17",tb:1000,v:[{gb:256,p:11990},{gb:512,p:14490}]},
+  {id:"p12",brand:"Apple",model:"iPhone 17e",tb:500,v:[{gb:256,p:8990},{gb:512,p:11490}]},
+  {id:"p13",brand:"Apple",model:"iPhone 16",tb:500,v:[{gb:128,p:9990}]},
+  {id:"p14",brand:"Samsung",model:"Galaxy S26 Ultra",tb:2000,v:[{gb:256,p:17990},{gb:512,p:19490}]},
+  {id:"p15",brand:"Samsung",model:"Galaxy S26",tb:2000,v:[{gb:256,p:12990},{gb:512,p:14490}]},
+  {id:"p3",brand:"Samsung",model:"Galaxy S25",tb:1500,v:[{gb:128,p:9990},{gb:256,p:10990}]},
+  {id:"p16",brand:"Samsung",model:"Galaxy Z Flip8",tb:2000,v:[{gb:256,p:14990},{gb:512,p:16490}]},
+  {id:"p17",brand:"Samsung",model:"Galaxy A57",tb:500,v:[{gb:128,p:5990},{gb:256,p:6490}]},
+  {id:"p18",brand:"Samsung",model:"Galaxy A37",tb:0,v:[{gb:128,p:4990}]},
+  {id:"p19",brand:"Google",model:"Pixel 11 Pro",tb:1500,v:[{gb:256,p:13990},{gb:512,p:15990}]},
+  {id:"p20",brand:"Google",model:"Pixel 11",tb:1500,v:[{gb:128,p:10490},{gb:256,p:11490}]}
+ ],
+ camps:[
+  {id:"c1",on:true,name:"Julegave",ph:"brand:Apple",kr:0,gift:"Trådløse ørepropper",giftVal:2490,tb:1000,until:"2027-01-03"},
+  {id:"c2",on:true,name:"Juleuke",ph:"p14",kr:0,gift:"Smartklokke",giftVal:3990,tb:0,until:"2026-12-24"},
+  {id:"c3",on:true,name:"Vinterpris",ph:"p18",kr:1500,gift:"",giftVal:0,tb:0,until:"2027-01-17"},
+  {id:"c4",on:true,name:"Bytt til Pixel",ph:"p19",kr:0,gift:"",giftVal:0,tb:2000,until:"2026-12-31"},
+  {id:"c5",on:false,name:"Pro-uke",ph:"p11",kr:1500,gift:"",giftVal:0,tb:0,until:""}
+ ],
+ plans:[
+  {id:"a1",name:"Mobil Basis",data:"5 GB",p:299},
+  {id:"a2",name:"Mobil Pluss",data:"20 GB",p:399},
+  {id:"a3",name:"Mobil Fri",data:"Fri data",p:499},
+  {id:"a4",name:"Mobil Fri Max",data:"Fri data, 5G maks",p:599}
+ ],
+ tpls:[
+  {id:"t1",name:"Standard",text:"Hei {kunde}!\n\nTakk for besøket i {butikk}. Her er tilbudet vårt:\n\nNy mobil: {mobil} {lagring}\nFullpris: {fullpris}\n{rabatter}\nDin pris for mobilen: {totalpris}\nNedbetalt over {mnd} måneder: {mobil_mnd} per måned\n\nAbonnement: {abonnement} ({abo_data}) {abo_pris} per måned\n\nNy månedspris totalt: {ny_mnd}\nDu betaler i dag: {naa_mnd}\n{forskjell}\n\nTilbudet gjelder til {gyldig}. Innbytteverdien er veiledende til mobilen er vurdert.\n\nHilsen {selger}\n{butikk}"},
+  {id:"t2",name:"Kort SMS",text:"Hei {kunde}! {mobil} {lagring} for {totalpris} ({mobil_mnd}/mnd i {mnd} mnd) + {abonnement} {abo_pris}/mnd. Totalt {ny_mnd}/mnd. {forskjell} Gjelder til {gyldig}. Mvh {selger}, {butikk}"}
+ ]
+};
+const PH=["kunde","butikk","selger","mobil","lagring","fullpris","rabatter","totalpris","mnd","mobil_mnd","abonnement","abo_data","abo_pris","ny_mnd","naa_mnd","forskjell","gyldig","dato"];
+const $=i=>document.getElementById(i);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
+const kr=n=>(Math.round(n)).toLocaleString("nb-NO").replace(/\u00a0/g," ")+",-";
+const num=v=>{const n=parseFloat(String(v).replace(",","."));return isFinite(n)&&n>0?n:0};
+const clone=o=>JSON.parse(JSON.stringify(o));
+const LSK="tnbutikken.config.v1";
+let cfg=clone(DEF),draft=null,db=null,canWrite=false,src="eksempeldata";
+
+function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
+const migrate=d=>{if((d.v|0)<2){d=clone(d);d.phones=clone(DEF.phones);d.camps=clone(DEF.camps);d.v=2;}return d};
+try{const s=ls(LSK);if(s)cfg=migrate(JSON.parse(s))}catch(e){}
+
+// ---------- state for the sales flow ----------
+let st={store:"",seller:ls("tnbutikken.seller")||"",phone:"",gb:0,tradein:"",months:0,cursub:"",curphone:"",plan:"",cust:"",tpl:""};
+function fixState(){
+ const c=cfg;
+ if(!c.stores.find(s=>s.id===st.store))st.store=ls("tnbutikken.store")||c.stores[0]?.id||"";
+ if(!c.stores.find(s=>s.id===st.store))st.store=c.stores[0]?.id||"";
+ if(!c.phones.find(p=>p.id===st.phone))st.phone=c.phones[0]?.id||"";
+ const ph=c.phones.find(p=>p.id===st.phone);
+ if(ph&&!ph.v.find(v=>v.gb===st.gb))st.gb=ph.v[0]?.gb||0;
+ if(!c.months.includes(st.months))st.months=c.months[c.months.length-1]||36;
+ if(!c.plans.find(p=>p.id===st.plan))st.plan=c.plans[1]?.id||c.plans[0]?.id||"";
+ if(!c.tpls.find(t=>t.id===st.tpl))st.tpl=c.tpls[0]?.id||"";
+}
+function calc(){
+ const c=cfg,store=c.stores.find(s=>s.id===st.store)||{name:"",bonus:0};
+ const ph=c.phones.find(p=>p.id===st.phone);if(!ph)return null;
+ const va=ph.v.find(v=>v.gb===st.gb)||ph.v[0];
+ const camps=campsFor(ph);
+ const campSum=camps.reduce((a,k)=>a+num(k.kr),0);
+ const ti=num(st.tradein),hasTi=ti>0;
+ const tb=hasTi?tbFor(ph,camps):0,sb=hasTi?num(store.bonus):0;
+ const total=Math.max(0,va.p-campSum-ti-tb-sb);
+ const m=st.months||36,pm=Math.ceil(total/m);
+ const plan=c.plans.find(p=>p.id===st.plan)||{name:"",data:"",p:0};
+ const now=num(st.cursub)+num(st.curphone),neu=plan.p+pm;
+ return {store,ph,va,camps,campSum,ti,tb,sb,total,m,pm,plan,now,neu,diff:neu-now,potTb:tbFor(ph,camps),potSb:num(store.bonus)};
+}
+function fmtDate(d){return d.toLocaleDateString("nb-NO",{day:"numeric",month:"long",year:"numeric"})}
+function offerText(r){
+ const t=cfg.tpls.find(x=>x.id===st.tpl);if(!t||!r)return "";
+ const rab=[];
+ r.camps.forEach(k=>{if(num(k.kr))rab.push(k.name+": −"+kr(k.kr));if(k.gift)rab.push("Får med: "+k.gift+(num(k.giftVal)?" (verdi "+kr(k.giftVal)+")":""))});
+ if(r.ti)rab.push("Innbytte av gammel mobil: −"+kr(r.ti));
+ if(r.tb)rab.push("Innbyttebonus: −"+kr(r.tb));
+ if(r.sb)rab.push("Butikkbonus "+r.store.name+": −"+kr(r.sb));
+ const g=new Date();g.setDate(g.getDate()+7);
+ let fk="";
+ if(r.now>0)fk=r.diff<0?"Du sparer "+kr(-r.diff)+" per måned.":r.diff>0?"Det er "+kr(r.diff)+" mer per måned enn i dag.":"Samme månedspris som i dag.";
+ const map={kunde:st.cust.trim()||"",butikk:r.store.name,selger:st.seller.trim()||"",mobil:r.ph.brand+" "+r.ph.model,lagring:gbs(r.va.gb),fullpris:kr(r.va.p),rabatter:rab.join("\n"),totalpris:kr(r.total),mnd:r.m,mobil_mnd:kr(r.pm),abonnement:r.plan.name,abo_data:r.plan.data,abo_pris:kr(r.plan.p),ny_mnd:kr(r.neu),naa_mnd:r.now>0?kr(r.now):"ikke oppgitt",forskjell:fk,gyldig:fmtDate(g),dato:fmtDate(new Date())};
+ return t.text.replace(/\{(\w+)\}/g,(m,k)=>k in map?String(map[k]):m).replace(/Hei !/g,"Hei!").replace(/\n{3,}/g,"\n\n").trim();
+}
+const gbs=g=>g>=1024?(g/1024)+" TB":g+" GB";
+const today=()=>{const d=new Date();d.setHours(0,0,0,0);return d};
+const pd=x=>{const m=/^(\d{4})-(\d\d)-(\d\d)$/.exec(x||"");return m?new Date(+m[1],m[2]-1,+m[3]):null};
+const live=k=>k.on&&(!pd(k.until)||pd(k.until)>=today());
+const applies=(k,p)=>k.ph==="all"||k.ph===p.id||k.ph==="brand:"+p.brand;
+const campsFor=p=>(cfg.camps||[]).filter(k=>live(k)&&applies(k,p));
+const daysLeft=k=>{const u=pd(k.until);return u?Math.round((u-today())/864e5)+1:null};
+const dl=n=>n==null?"":n===1?"siste dag":n+" dager igjen";
+const shortDate=x=>{const d=pd(x);return d?d.toLocaleDateString("nb-NO",{day:"2-digit",month:"2-digit",year:"2-digit"}):""};
+const tbFor=(p,camps)=>num(p.tb)+camps.reduce((a,k)=>a+num(k.tb),0);
+
+function renderForm(){
+ fixState();const c=cfg;
+ $("f-store").innerHTML=c.stores.map(s=>`<option value="${esc(s.id)}">${esc(s.name)}</option>`).join("");$("f-store").value=st.store;
+ $("f-phone").innerHTML=c.phones.map(p=>`<option value="${esc(p.id)}">${esc(p.brand+" "+p.model)}</option>`).join("");$("f-phone").value=st.phone;
+ $("f-months").innerHTML=c.months.map(m=>`<option value="${m}">${m} måneder</option>`).join("");$("f-months").value=st.months;
+ $("f-plan").innerHTML=c.plans.map(p=>`<option value="${esc(p.id)}">${esc(p.name)}, ${esc(p.data)}, ${esc(kr(p.p))}/md.</option>`).join("");$("f-plan").value=st.plan;
+ $("f-tpl").innerHTML=c.tpls.map(t=>`<option value="${esc(t.id)}">${esc(t.name)}</option>`).join("");$("f-tpl").value=st.tpl;
+ for(const k of["seller","tradein","cursub","curphone","cust"])if($("f-"+k).value!==String(st[k]))$("f-"+k).value=st[k];
+ renderGb();update();
+}
+function renderGb(){
+ const ph=cfg.phones.find(p=>p.id===st.phone);
+ $("f-gb").innerHTML=(ph?ph.v:[]).map(v=>`<button type="button" class="chip" data-gb="${v.gb}" aria-pressed="${v.gb===st.gb}">${gbs(v.gb)}</button>`).join("");
+}
+function update(){
+ const r=calc();if(!r)return;
+ $("campnote").textContent=r.camps.length?"Aktiv kampanje: "+r.camps.map(k=>k.name+(num(k.kr)?" −"+kr(k.kr):"")+(k.gift?", får med "+k.gift:"")+(k.until?" (t.o.m. "+shortDate(k.until)+")":"")).join("; "):"Ingen aktiv kampanje på denne mobilen.";
+ const bon=[];if(r.potTb)bon.push("innbyttebonus "+kr(r.potTb));if(r.potSb)bon.push("butikkbonus "+kr(r.potSb)+" i "+r.store.name);
+ $("bonusnote").textContent=bon.length?(r.ti?"Kunden får ":"Med innbytte får kunden i tillegg ")+bon.join(" og ")+".":"Ingen innbyttebonus på denne mobilen i denne butikken.";
+ const L=[["Fullpris "+r.ph.model+" "+gbs(r.va.gb),kr(r.va.p),0]];
+ r.camps.forEach(k=>{if(num(k.kr))L.push([k.name,"−"+kr(k.kr),1]);if(k.gift)L.push(["Får med: "+k.gift,num(k.giftVal)?"verdi "+kr(k.giftVal):"",1])});
+ if(r.ti)L.push(["Innbytteverdi","−"+kr(r.ti),1]);
+ if(r.tb)L.push(["Innbyttebonus","−"+kr(r.tb),1]);
+ if(r.sb)L.push(["Butikkbonus","−"+kr(r.sb),1]);
+ $("lines").innerHTML=L.map(([a,b,n])=>`<div class="ln${n?" neg":""}"><span>${esc(a)}</span><b>${esc(b)}</b></div>`).join("");
+ $("o-total").textContent=kr(r.total);
+ $("o-mlab").firstChild.textContent="Mobil per md. i "+r.m+" md.";
+ $("o-pm").textContent=kr(r.pm);
+ const mx=Math.max(r.now,r.neu,1);
+ $("bars").innerHTML=[["I dag",r.now,""],["Nytt tilbud",r.neu,"new"]].map(([a,v,c])=>`<div class="bar ${c}"><span>${a}</span><span><i style="width:${Math.max(2,v/mx*100)}%"></i></span><b>${v?kr(v):"–"}</b></div>`).join("");
+ const vd=$("verdict");
+ if(!r.now){vd.className="verdict";vd.textContent="Legg inn hva kunden betaler i dag for å se forskjellen.";}
+ else if(r.diff<0){vd.className="verdict save";vd.textContent="Kunden sparer "+kr(-r.diff)+" per måned";}
+ else if(r.diff>0){vd.className="verdict";vd.textContent=kr(r.diff)+" mer per måned enn i dag";}
+ else{vd.className="verdict";vd.textContent="Samme månedspris som i dag";}
+ $("offer").textContent=offerText(r);
+ window.claude?.hot?.snapshot?.(()=>st);
+}
+// events
+const fmap={"f-store":"store","f-phone":"phone","f-months":"months","f-plan":"plan","f-tpl":"tpl","f-seller":"seller","f-tradein":"tradein","f-cursub":"cursub","f-curphone":"curphone","f-cust":"cust"};
+document.addEventListener("input",e=>{const k=fmap[e.target.id];if(!k)return;
+ st[k]=k==="months"?+e.target.value:e.target.value;
+ if(k==="seller")ls("tnbutikken.seller",st.seller);
+ if(k==="store")ls("tnbutikken.store",st.store);
+ if(k==="phone"){fixState();renderGb();}
+ update();});
+$("f-gb").addEventListener("click",e=>{const b=e.target.closest("[data-gb]");if(!b)return;st.gb=+b.dataset.gb;renderGb();update();});
+$("reset").addEventListener("click",()=>{Object.assign(st,{tradein:"",cursub:"",curphone:"",cust:""});renderForm();$("f-phone").focus();});
+$("copy").addEventListener("click",async()=>{
+ const t=$("offer").textContent;let ok=false;
+ try{await navigator.clipboard.writeText(t);ok=true}catch(e){
+  try{const ta=document.createElement("textarea");ta.value=t;ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);ta.select();ok=document.execCommand("copy");ta.remove()}catch(e2){}
+ }
+ if(!ok){const s=getSelection(),rg=document.createRange();rg.selectNodeContents($("offer"));s.removeAllRanges();s.addRange(rg);}
+ $("copied").textContent=ok?"Kopiert. Lim inn i SMS eller e-post.":"Teksten er merket. Trykk Ctrl+C eller ⌘C for å kopiere.";
+ setTimeout(()=>$("copied").textContent="",4000);
+});
+
+// ---------- prisoversikt ----------
+let pv={brand:"all",split:+(ls("tnbutikken.split")||0),sel:{},open:{}};
+const PHONE='<svg viewBox="0 0 60 110" aria-hidden="true"><rect x="2" y="2" width="56" height="106" rx="11" fill="var(--ink)"/><rect x="6" y="6" width="48" height="98" rx="8" fill="var(--blue)"/><rect x="6" y="6" width="48" height="98" rx="8" fill="url(#g)"/><rect x="22" y="10" width="16" height="4" rx="2" fill="var(--ink)"/><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#19aaf8" stop-opacity=".9"/><stop offset="1" stop-color="#1a1aff" stop-opacity="0"/></linearGradient></defs></svg>';
+function renderPrices(){
+ const c=cfg;fixState();
+ if(!c.months.includes(pv.split))pv.split=c.months[c.months.length-1]||36;
+ $("p-split").innerHTML=c.months.map(m=>`<button type="button" class="chip" data-split="${m}" aria-pressed="${m===pv.split}">${m} md.</button>`).join("");
+ $("p-store").innerHTML=c.stores.map(x=>`<option value="${esc(x.id)}">${esc(x.name)}</option>`).join("");$("p-store").value=st.store;
+ const store=c.stores.find(x=>x.id===st.store)||{name:"",bonus:0};
+ const q=$("q").value.trim().toLowerCase();
+ const brands=[...new Set(c.phones.map(p=>p.brand))];
+ $("p-brands").innerHTML=[["all","Alle modeller",c.phones.length],...brands.map(b=>[b,b,c.phones.filter(p=>p.brand===b).length])].map(([v,l,n])=>`<button type="button" data-brand="${esc(v)}" aria-pressed="${pv.brand===v}">${esc(l)} <span>(${n})</span></button>`).join("");
+ if(pv.brand!=="all"&&!brands.includes(pv.brand))pv.brand="all";
+ const list=c.phones.filter(p=>(pv.brand==="all"||p.brand===pv.brand)&&(!q||(p.brand+" "+p.model).toLowerCase().includes(q)));
+ const nC=c.phones.filter(p=>campsFor(p).length).length;
+ $("p-cnt").innerHTML=`<span>${c.phones.length} modeller</span><span class="c">${nC} med kampanje</span>`;
+ const m=pv.split;
+ $("p-list").innerHTML=list.map(p=>{
+  const camps=campsFor(p),cs=camps.reduce((a,k)=>a+num(k.kr),0),tb=tbFor(p,camps);
+  const gb=p.v.find(v=>v.gb===pv.sel[p.id])?pv.sel[p.id]:p.v[0].gb,va=p.v.find(v=>v.gb===gb);
+  const price=Math.max(0,va.p-cs),pm=Math.ceil(price/m);
+  const ends=camps.map(daysLeft).filter(x=>x!=null),soon=ends.length?Math.min(...ends):null;
+  const tag=camps.length?`<span class="ctag">Kampanje${soon!=null?` <span>· ${dl(soon)}</span>`:""}</span>`:"";
+  const strip=camps.length?`<div class="strip"><div>${camps.map(k=>`<div><b>${esc(k.gift?"Får med: "+k.gift:k.name)}</b>${k.gift&&num(k.giftVal)?` <small>verdi ${esc(kr(k.giftVal))}</small>`:""}${num(k.kr)?` <small>${esc(kr(k.kr))} i rabatt</small>`:""}${num(k.tb)?` <small>+ innbyttebonus ${esc(kr(k.tb))}</small>`:""}</div>`).join("")}</div><small>${camps.filter(k=>k.until).map(k=>"til og med "+esc(shortDate(k.until))+" · "+dl(daysLeft(k))).join("<br>")}</small></div>`:"";
+  const det=pv.open[p.id]?`<div class="det"><div class="scroll"><table><thead><tr><th>Lagring</th><th class="num">Pris</th>${c.months.map(x=>`<th class="num">${x} md.</th>`).join("")}</tr></thead><tbody>${p.v.map(v=>{const pr=Math.max(0,v.p-cs);return `<tr><td>${gbs(v.gb)}</td><td class="num">${esc(kr(pr))}</td>${c.months.map(x=>`<td class="num">${esc(kr(Math.ceil(pr/x)))}/md.</td>`).join("")}</tr>`}).join("")}</tbody></table></div><p>Med innbytte trekkes i tillegg fra: innbyttebonus <b>${esc(kr(tb))}</b> og butikkbonus i ${esc(store.name)} <b>${esc(kr(num(store.bonus)))}</b>, til sammen <b>${esc(kr(tb+num(store.bonus)))}</b>.</p></div>`:"";
+  return `<li class="pc"><div class="pcm"><div class="pic">${PHONE}</div><div><div class="pct"><h3>${esc(p.brand+" "+p.model)}</h3>${tag}</div><div class="chips sm" role="group" aria-label="Lagring">${p.v.map(v=>`<button type="button" class="chip" data-card="${esc(p.id)}" data-cgb="${v.gb}" aria-pressed="${v.gb===gb}">${gbs(v.gb)}</button>`).join("")}</div><div class="pp"><div><strong>${esc(kr(price))}</strong><span>Fullpris${cs?`<s>${esc(kr(va.p))}</s>`:""}</span></div><div><strong>${esc(kr(pm))}/md.</strong><span>i ${m} md.</span></div>${cs?`<em>Spar ${esc(kr(cs))}</em>`:""}</div></div><div class="pca"><button type="button" class="btn sm" data-offer="${esc(p.id)}" data-ogb="${gb}">Lag tilbud</button><button type="button" class="btn alt sm" data-det="${esc(p.id)}" aria-expanded="${!!pv.open[p.id]}">${pv.open[p.id]?"Skjul detaljer":"Vis detaljer"}</button></div></div>${strip}${det}</li>`;
+ }).join("")||`<li class="pc"><div class="pcm" style="display:block">Ingen modeller passer søket.</div></li>`;
+ $("st").tBodies[0].innerHTML=c.plans.map(p=>`<tr><td>${esc(p.name)}</td><td>${esc(p.data)}</td><td class="num">${esc(kr(p.p))}</td></tr>`).join("");
+}
+$("q").addEventListener("input",renderPrices);
+$("p-store").addEventListener("change",e=>{st.store=e.target.value;ls("tnbutikken.store",st.store);renderPrices();});
+$("v-priser").addEventListener("click",e=>{
+ const b=e.target.closest("button");if(!b)return;
+ if(b.dataset.split){pv.split=+b.dataset.split;ls("tnbutikken.split",pv.split);}
+ else if(b.dataset.brand)pv.brand=b.dataset.brand;
+ else if(b.dataset.card)pv.sel[b.dataset.card]=+b.dataset.cgb;
+ else if(b.dataset.det)pv.open[b.dataset.det]=!pv.open[b.dataset.det];
+ else if(b.dataset.offer){st.phone=b.dataset.offer;st.gb=+b.dataset.ogb;st.months=pv.split;location.hash="tilbud";return;}
+ else return;
+ renderPrices();
+});
+
+// ---------- admin ----------
+const uid=p=>p+Math.random().toString(36).slice(2,8);
+function renderAdmin(){
+ const d=draft;
+ $("a-stores").innerHTML=d.stores.map((s,i)=>`<tr><td><input aria-label="Butikknavn" data-a="stores.${i}.name" value="${esc(s.name)}"></td><td class="num"><input aria-label="Butikkbonus for ${esc(s.name)}" type="number" step="50" min="0" data-a="stores.${i}.bonus" value="${esc(s.bonus)}"></td></tr>`).join("");
+ $("a-phones").innerHTML=d.phones.map((p,i)=>p.v.map((v,j)=>`<tr>${j===0?`<td><input aria-label="Merke" data-a="phones.${i}.brand" value="${esc(p.brand)}"></td><td><input aria-label="Modell" data-a="phones.${i}.model" value="${esc(p.model)}"></td>`:`<td></td><td></td>`}<td><select aria-label="Lagring" data-a="phones.${i}.v.${j}.gb" data-n="1">${[64,128,256,512,1024].map(g=>`<option value="${g}"${g===v.gb?" selected":""}>${gbs(g)}</option>`).join("")}</select></td><td class="num"><input aria-label="Fullpris" type="number" step="10" min="0" data-a="phones.${i}.v.${j}.p" value="${esc(v.p)}"></td><td class="num">${j===0?`<input aria-label="Innbyttebonus" type="number" step="50" min="0" data-a="phones.${i}.tb" value="${esc(p.tb)}">`:""}</td><td>${j===0?`<button class="btn alt sm" type="button" data-add-v="${i}">+ lagring</button> <button class="btn alt sm" type="button" data-del="phones.${i}">Fjern</button>`:`<button class="btn alt sm" type="button" data-del="phones.${i}.v.${j}">Fjern</button>`}</td></tr>`).join("")).join("");
+ const phOpts=sel=>`<option value="all"${sel==="all"?" selected":""}>Alle mobiler</option>`+[...new Set(d.phones.map(p=>p.brand))].map(b=>`<option value="brand:${esc(b)}"${sel==="brand:"+b?" selected":""}>Alle ${esc(b)}</option>`).join("")+d.phones.map(p=>`<option value="${esc(p.id)}"${p.id===sel?" selected":""}>${esc(p.brand+" "+p.model)}</option>`).join("");
+ $("a-camps").innerHTML=d.camps.map((k,i)=>`<tr><td><input type="checkbox" aria-label="Aktiv" data-a="camps.${i}.on"${k.on?" checked":""}></td><td><input aria-label="Kampanjenavn" data-a="camps.${i}.name" value="${esc(k.name)}"></td><td><select aria-label="Gjelder" data-a="camps.${i}.ph">${phOpts(k.ph)}</select></td><td class="num"><input aria-label="Rabatt" type="number" step="50" min="0" data-a="camps.${i}.kr" value="${esc(k.kr)}"></td><td><input aria-label="Får med" data-a="camps.${i}.gift" value="${esc(k.gift||"")}" placeholder="Ingen gave"></td><td class="num"><input aria-label="Gaveverdi" type="number" step="10" min="0" data-a="camps.${i}.giftVal" value="${esc(k.giftVal||0)}"></td><td class="num"><input aria-label="Ekstra innbyttebonus" type="number" step="50" min="0" data-a="camps.${i}.tb" value="${esc(k.tb||0)}"></td><td><input aria-label="Til og med" type="date" data-a="camps.${i}.until" value="${esc(k.until||"")}"></td><td><button class="btn alt sm" type="button" data-del="camps.${i}">Fjern</button></td></tr>`).join("");
+ $("a-plans").innerHTML=d.plans.map((p,i)=>`<tr><td><input aria-label="Navn" data-a="plans.${i}.name" value="${esc(p.name)}"></td><td><input aria-label="Data" data-a="plans.${i}.data" value="${esc(p.data)}"></td><td class="num"><input aria-label="Pris per måned" type="number" step="10" min="0" data-a="plans.${i}.p" value="${esc(p.p)}"></td><td><button class="btn alt sm" type="button" data-del="plans.${i}">Fjern</button></td></tr>`).join("");
+ $("a-tpls").innerHTML=d.tpls.map((t,i)=>`<div><div class="row" style="align-items:end"><div><label for="tn${i}">Navn på mal</label><input id="tn${i}" data-a="tpls.${i}.name" value="${esc(t.name)}"></div><div><button class="btn alt sm" type="button" data-del="tpls.${i}">Fjern mal</button></div></div><label for="tt${i}" style="margin-top:10px">Tekst</label><textarea id="tt${i}" data-a="tpls.${i}.text">${esc(t.text)}</textarea></div>`).join("");
+ $("a-months").value=d.months.join(", ");
+}
+$("phs").innerHTML=PH.map(p=>`<code>{${p}}</code>`).join(" ");
+function setPath(o,path,val){const k=path.split(".");let x=o;for(let i=0;i<k.length-1;i++)x=x[k[i]];x[k[k.length-1]]=val;}
+$("v-admin").addEventListener("input",e=>{
+ const el=e.target;
+ if(el.id==="a-months"){draft.months=el.value.split(/[,\s]+/).map(Number).filter(n=>n>0&&n<=60);dirty();return;}
+ const a=el.dataset.a;if(!a)return;
+ let v=el.type==="checkbox"?el.checked:el.value;
+ if(el.type==="number"||el.dataset.n)v=num(v);
+ setPath(draft,a,v);dirty();
+});
+$("v-admin").addEventListener("click",e=>{
+ const b=e.target.closest("button");if(!b)return;
+ if(b.dataset.del){const k=b.dataset.del.split(".");const idx=+k.pop();let x=draft;for(const p of k)x=x[p];
+  if(x.length<=1){$("saved").textContent="Det må være minst én igjen.";return;}x.splice(idx,1);renderAdmin();dirty();}
+ if(b.dataset.addV){const p=draft.phones[+b.dataset.addV];const last=p.v[p.v.length-1];p.v.push({gb:Math.min(1024,last.gb*2),p:last.p+1500});renderAdmin();dirty();}
+});
+$("add-phone").addEventListener("click",()=>{draft.phones.push({id:uid("p"),brand:"Merke",model:"Ny modell",tb:0,v:[{gb:128,p:5990}]});renderAdmin();dirty();});
+$("add-camp").addEventListener("click",()=>{draft.camps.push({id:uid("c"),on:true,name:"Ny kampanje",ph:"all",kr:500,gift:"",giftVal:0,tb:0,until:""});renderAdmin();dirty();});
+$("add-plan").addEventListener("click",()=>{draft.plans.push({id:uid("a"),name:"Nytt abonnement",data:"10 GB",p:349});renderAdmin();dirty();});
+$("add-tpl").addEventListener("click",()=>{draft.tpls.push({id:uid("t"),name:"Ny mal",text:"Hei {kunde}!\n\n{mobil} {lagring}: {totalpris}\n\nHilsen {selger}"});renderAdmin();dirty();});
+let isDirty=false;
+function dirty(){isDirty=true;$("saved").textContent="Ulagrede endringer";$("saved").style.color="var(--red)";}
+function flash(t){$("saved").style.color="";$("saved").textContent=t;}
+$("undo").addEventListener("click",()=>{draft=clone(cfg);isDirty=false;renderAdmin();flash("Endringene er angret.");});
+$("restore").addEventListener("click",()=>{draft=clone(DEF);renderAdmin();dirty();$("saved").textContent="Eksempeldata lastet inn. Trykk Lagre for å ta det i bruk.";});
+$("save").addEventListener("click",async()=>{
+ if(!draft.months.length)draft.months=[36];
+ const next=clone(draft);next.updated=new Date().toISOString();
+ if(db&&canWrite){
+  try{$("save").disabled=true;await db.doc("config/main").set(next);cfg=next;ls(LSK,JSON.stringify(next));isDirty=false;flash("Lagret. Alle selgere får de nye tallene.");}
+  catch(e){flash("");$("saved").style.color="var(--red)";$("saved").textContent="Kunne ikke lagre for alle: "+(e?.message||e)+". Lagret bare i denne nettleseren.";cfg=next;ls(LSK,JSON.stringify(next));}
+  finally{$("save").disabled=false}
+ }else{cfg=next;ls(LSK,JSON.stringify(next));isDirty=false;flash("Lagret i denne nettleseren.");}
+ renderForm();renderPrices();showSrc();
+});
+
+// ---------- import av prisfil ----------
+const IF=[["brand","Merke",[/merke|produsent|brand|leverandør/i]],["model","Modell",[/modell|model|produktnavn|produkt|navn|beskrivelse|artikkel/i]],["gb","Lagring",[/lagring|kapasitet|minne|storage|^gb$/i]],["tb","Innbyttebonus",[/innbytte|trade/i]],["p","Fullpris",[/fullpris|veil.*pris|kontantpris|utsalgspris|^pris|price/i,/pris/i]]];
+let imp={rows:[],head:[],hi:0,map:{},wb:null,res:null,rm:false};
+const nrm=x=>String(x??"").trim();
+function pnum(v){if(typeof v==="number")return v;let t=nrm(v).replace(/kr|nok|,-|\.-|\s|\u00a0/gi,"");if(!t)return 0;if(/^\d+[.,]\d{1,2}$/.test(t))return parseFloat(t.replace(",","."));t=t.replace(/[.,]/g,"");return /^\d+$/.test(t)?+t:0}
+function pgb(v){const m=/(\d+(?:[.,]\d+)?)\s*(tb|gb)?/i.exec(nrm(v));if(!m)return 0;let n=parseFloat(m[1].replace(",","."));if(/tb/i.test(m[2]||"")||(!m[2]&&n<=4))n*=1024;return Math.round(n)}
+function parseText(t){
+ const lines=t.replace(/\r/g,"").split("\n").filter(l=>l.trim());if(!lines.length)return [];
+ const f=lines[0],d=f.includes("\t")?"\t":(f.split(";").length>f.split(",").length?";":",");
+ return lines.map(l=>{const out=[];let cur="",q=false;for(let i=0;i<l.length;i++){const ch=l[i];if(q){if(ch==='"'&&l[i+1]==='"'){cur+='"';i++}else if(ch==='"')q=false;else cur+=ch}else if(ch==='"')q=true;else if(ch===d){out.push(cur);cur=""}else cur+=ch}out.push(cur);return out});
+}
+function loadRows(rows){
+ rows=rows.map(r=>(r||[]).map(nrm));
+ let hi=rows.findIndex(r=>r.filter(c=>/[a-zæøå]/i.test(c)).length>=2);if(hi<0)hi=0;
+ imp.rows=rows;imp.hi=hi;imp.head=rows[hi]||[];
+ let saved={};try{saved=JSON.parse(ls("tnbutikken.importmap")||"{}")}catch(e){}
+ const used=new Set();imp.map={};
+ for(const[k,,res]of IF){
+  if(saved[k]&&imp.head.includes(saved[k])&&!used.has(saved[k])){imp.map[k]=imp.head.indexOf(saved[k]);used.add(saved[k]);continue}
+  imp.map[k]=-1;
+  for(const re of res){const i=imp.head.findIndex(h=>h&&!used.has(h)&&re.test(h));if(i>=0){imp.map[k]=i;used.add(imp.head[i]);break}}
+ }
+ renderMap();buildImport();
+}
+function renderMap(){
+ if(!imp.head.length){$("i-map").innerHTML="";return}
+ $("i-map").innerHTML=IF.map(([k,l])=>`<div><label for="im-${k}">${l}${k==="model"||k==="p"?"":" <small>valgfritt</small>"}</label><select id="im-${k}" data-im="${k}"><option value="-1">Ikke i filen</option>${imp.head.map((h,i)=>`<option value="${i}"${imp.map[k]===i?" selected":""}>${esc(h||"Kolonne "+(i+1))}</option>`).join("")}</select></div>`).join("");
+}
+function splitBrand(brand,model){
+ if(!brand){const m=/^(apple|samsung|google|motorola|xiaomi|oneplus|nokia|honor|doro|sony|huawei|oppo|fairphone)\s+(.*)$/i.exec(model);
+  if(m){brand=m[1];model=m[2]}else if(/^iphone/i.test(model))brand="Apple";else if(/^galaxy/i.test(model))brand="Samsung";else if(/^pixel/i.test(model))brand="Google";else{const w=model.split(" ");brand=w.shift();model=w.join(" ")||brand}}
+ else if(model.toLowerCase().startsWith(brand.toLowerCase()+" "))model=model.slice(brand.length+1);
+ brand=brand.charAt(0).toUpperCase()+brand.slice(1);
+ return[brand.trim(),model.trim()];
+}
+const pkey=(b,m)=>(b+" "+m).toLowerCase().replace(/[^a-z0-9æøå+]/g,"");
+function buildImport(){
+ const M=imp.map,inc=new Map(),skip=[];
+ if(M.model<0||M.p<0){imp.res=null;$("i-prev").innerHTML=imp.head.length?`<p class="note">Velg hvilke kolonner som har modell og fullpris.</p>`:"";return}
+ imp.rows.slice(imp.hi+1).forEach((r,ix)=>{
+  let model=r[M.model]||"",brand=M.brand>=0?r[M.brand]||"":"";
+  let gb=M.gb>=0?pgb(r[M.gb]):0;
+  const gm=/\s*(\d+(?:[.,]\d+)?)\s*(GB|TB)\b/i.exec(model);
+  if(gm){if(!gb)gb=pgb(gm[0]);model=model.replace(gm[0],"").replace(/\s+/g," ")}
+  const p=pnum(r[M.p]);
+  if(!model.trim()&&!p)return;
+  if(!model.trim()||!p||!gb){skip.push({row:ix+imp.hi+2,why:!model.trim()?"mangler modell":!p?"mangler pris":"mangler lagring"});return}
+  [brand,model]=splitBrand(brand.trim(),model.trim());
+  const k=pkey(brand,model);if(!inc.has(k))inc.set(k,{brand,model,tb:null,v:{}});
+  const o=inc.get(k);o.v[gb]=Math.round(p);if(M.tb>=0&&nrm(r[M.tb])!=="")o.tb=pnum(r[M.tb]);
+ });
+ const ex=new Map(draft.phones.map(p=>[pkey(p.brand,p.model),p])),ch=[];
+ for(const[k,o]of inc){const p=ex.get(k);
+  if(!p){ch.push({t:"new",n:o.brand+" "+o.model,g:Object.keys(o.v).map(Number).sort((a,b)=>a-b).map(gbs).join(", "),b:"",a:Object.values(o.v).map(kr).join(" / ")});continue}
+  for(const g in o.v){const v=p.v.find(x=>x.gb===+g);
+   if(!v)ch.push({t:"gb",n:p.brand+" "+p.model,g:gbs(+g),b:"",a:kr(o.v[g])});
+   else if(v.p!==o.v[g])ch.push({t:"pris",n:p.brand+" "+p.model,g:gbs(+g),b:kr(v.p),a:kr(o.v[g]),d:o.v[g]-v.p});}
+  if(o.tb!=null&&num(p.tb)!==o.tb)ch.push({t:"tb",n:p.brand+" "+p.model,g:"",b:kr(num(p.tb)),a:kr(o.tb)});
+ }
+ const gone=draft.phones.filter(p=>!inc.has(pkey(p.brand,p.model)));
+ imp.res={inc,ch,gone,skip};
+ const lab={new:"Ny modell",gb:"Ny lagring",pris:"Ny pris",tb:"Innbyttebonus"};
+ const same=[...inc.values()].reduce((a,o)=>a+Object.keys(o.v).length,0)-ch.filter(c=>c.t==="pris"||c.t==="gb").length-ch.filter(c=>c.t==="new").reduce((a,c)=>a+c.g.split(",").length,0);
+ $("i-prev").innerHTML=`<h3 style="margin-top:18px">Dette endres</h3>
+ <div class="cnt" style="margin:10px 0">${[["pris","ny pris","nye priser"],["new","ny modell","nye modeller"],["gb","nytt lagringsvalg","nye lagringsvalg"],["tb","endret innbyttebonus","endrede innbyttebonuser"]].map(([t,a1,a2],i)=>{const n=ch.filter(c=>c.t===t).length;return `<span${i?"":' class="c"'}>${n} ${n===1?a1:a2}</span>`}).join("")}<span>${Math.max(0,same)} uendret</span></div>
+ ${ch.length?`<div class="scroll"><table class="stack ichg"><thead><tr><th>Endring</th><th>Modell</th><th>Lagring</th><th class="num">Før</th><th class="num">Nå</th></tr></thead><tbody>${ch.map(c=>`<tr><td class="${c.t==="new"?"nw":""}">${lab[c.t]}</td><td>${esc(c.n)}</td><td>${esc(c.g)}</td><td class="num">${esc(c.b)}</td><td class="num ${c.d>0?"up":c.d<0?"dn":""}">${esc(c.a)}</td></tr>`).join("")}</tbody></table></div>`:`<p>Ingen endringer. Prisene i filen er de samme som i TNBUTIKKEN.</p>`}
+ ${skip.length?`<p class="note">${skip.length} ${skip.length===1?"rad ble":"rader ble"} hoppet over: ${esc(skip.slice(0,6).map(x=>"rad "+x.row+" ("+x.why+")").join(", "))}${skip.length>6?" …":""}</p>`:""}
+ ${gone.length?`<p class="note" style="margin-top:12px">${gone.length} modeller i TNBUTIKKEN finnes ikke i filen: ${esc(gone.map(p=>p.brand+" "+p.model).join(", "))}.</p><label style="display:flex;gap:10px;align-items:center;font-weight:400;margin-top:6px"><input type="checkbox" id="i-rm" style="width:22px;height:22px;min-height:0"${imp.rm?" checked":""}> Fjern disse modellene</label>`:""}
+ <div class="acts"><button class="btn" id="i-apply" type="button"${ch.length||(imp.rm&&gone.length)?"":" disabled"}>Bruk endringene</button><button class="btn alt" id="i-cancel" type="button">Avbryt</button></div>`;
+}
+function applyImport(){
+ const r=imp.res;if(!r)return;
+ const ex=new Map(draft.phones.map(p=>[pkey(p.brand,p.model),p]));let n=0;
+ for(const[k,o]of r.inc){let p=ex.get(k);
+  if(!p){p={id:uid("p"),brand:o.brand,model:o.model,tb:o.tb||0,v:[]};draft.phones.push(p)}
+  for(const g in o.v){const v=p.v.find(x=>x.gb===+g);if(v){if(v.p!==o.v[g]){v.p=o.v[g];n++}}else{p.v.push({gb:+g,p:o.v[g]});n++}}
+  p.v.sort((a,b)=>a.gb-b.gb);if(o.tb!=null)p.tb=o.tb;
+ }
+ if(imp.rm&&r.gone.length){const g=new Set(r.gone);draft.phones=draft.phones.filter(p=>!g.has(p));}
+ const saved={};for(const[k]of IF)if(imp.map[k]>=0)saved[k]=imp.head[imp.map[k]];ls("tnbutikken.importmap",JSON.stringify(saved));
+ const cnt=r.ch.length;resetImport();renderAdmin();dirty();
+ $("i-msg").textContent=cnt+" endringer er lagt inn under. Trykk Lagre endringer nederst for å ta dem i bruk.";
+}
+function resetImport(){imp={rows:[],head:[],hi:0,map:{},wb:null,res:null,rm:false};$("i-map").innerHTML="";$("i-prev").innerHTML="";$("i-file").value="";$("i-sheetbox").hidden=true;$("i-msg").textContent=""}
+let xlsxP=null;
+const loadXlsx=()=>xlsxP||(xlsxP=new Promise((ok,no)=>{if(window.XLSX)return ok(window.XLSX);const sc=document.createElement("script");sc.src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js";sc.onload=()=>ok(window.XLSX);sc.onerror=()=>{xlsxP=null;no(new Error("kunne ikke laste Excel-leseren"))};document.head.appendChild(sc)}));
+function sheetRows(name){return window.XLSX.utils.sheet_to_json(imp.wb.Sheets[name],{header:1,raw:true,defval:""})}
+$("i-file").addEventListener("change",async e=>{
+ const f=e.target.files[0];if(!f)return;$("i-msg").textContent="Leser "+f.name+" …";
+ try{
+  if(/\.(csv|txt)$/i.test(f.name)){loadRows(parseText(await f.text()));}
+  else{const X=await loadXlsx();const wb=X.read(await f.arrayBuffer(),{type:"array"});imp.wb=wb;
+   const names=wb.SheetNames;$("i-sheet").innerHTML=names.map(n=>`<option>${esc(n)}</option>`).join("");$("i-sheetbox").hidden=names.length<2;
+   const wbk=wb;loadRows(sheetRows(names[0]));imp.wb=wbk;}
+  $("i-msg").textContent=f.name+": "+Math.max(0,imp.rows.length-imp.hi-1)+" rader lest.";
+ }catch(err){$("i-msg").textContent="Klarte ikke å lese filen: "+(err?.message||err)+". Prøv å lime inn radene fra Excel i stedet.";}
+});
+$("i-sheet").addEventListener("change",e=>{const wb=imp.wb;loadRows(sheetRows(e.target.value));imp.wb=wb;});
+$("i-read").addEventListener("click",()=>{const r=parseText($("i-paste").value);if(!r.length){$("i-msg").textContent="Lim inn radene først.";return}loadRows(r);$("i-msg").textContent=Math.max(0,imp.rows.length-imp.hi-1)+" rader lest.";});
+$("imp").addEventListener("change",e=>{
+ if(e.target.dataset.im){imp.map[e.target.dataset.im]=+e.target.value;buildImport();}
+ if(e.target.id==="i-rm"){imp.rm=e.target.checked;buildImport();}
+});
+$("imp").addEventListener("click",e=>{if(e.target.id==="i-apply")applyImport();if(e.target.id==="i-cancel")resetImport();});
+
+// ---------- routing ----------
+const leads={};for(const x of["tilbud","priser","admin"])leads[x]=$("v-"+x).querySelector(".lead");
+function route(){
+ const v=["tilbud","priser","admin"].includes(location.hash.slice(1))?location.hash.slice(1):"priser";
+ $("herobox").replaceChildren(leads[v]);
+ for(const x of["tilbud","priser","admin"])$("v-"+x).hidden=x!==v;
+ document.querySelectorAll("nav a").forEach(a=>{if(a.dataset.v===v)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
+ if(v==="admin"){if(!draft||!isDirty)draft=clone(cfg);renderAdmin();}
+ if(v==="priser")renderPrices();
+ if(v==="tilbud")renderForm();
+}
+addEventListener("hashchange",route);
+function showSrc(){$("src").textContent=cfg.updated?"Sist endret "+new Date(cfg.updated).toLocaleString("nb-NO",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"})+".":"";}
+
+function start(saved){
+ if(saved&&typeof saved==="object"&&"phone" in saved)Object.assign(st,saved);
+ route();showSrc();
+}
+const h=window.claude?.hot;
+h?.ready?h.ready(start):start(h?.data??{});
+
+// ---------- shared config (db) ----------
+(async()=>{
+ try{
+  db=await window.claude?.use?.("db");if(!db)return;
+  canWrite=true;
+  const tm=setTimeout(()=>{},10000);
+  db.doc("config/main").onSnapshot(s=>{
+   clearTimeout(tm);
+   if(!s.exists)return;
+   const d=s.data();if(!d||!Array.isArray(d.phones))return;
+   cfg=migrate(clone(d));ls(LSK,JSON.stringify(cfg));showSrc();
+   const v=location.hash.slice(1);
+   if(v==="admin"){if(!isDirty){draft=clone(cfg);renderAdmin();}}
+   else if(v==="tilbud")renderForm();else renderPrices();
+  },e=>{clearTimeout(tm)});
+ }catch(e){}
+})();
+}
+</script>
+</body>
+</html>
