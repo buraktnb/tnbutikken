@@ -23,7 +23,8 @@
      "gb": 1024,
      "p": 22990
     }
-   ]
+   ],
+   "img": "https://buraktnb.github.io/tnbutikken/img/18promax.webp"
   },
   {
    "id": "p11",
@@ -43,7 +44,8 @@
      "gb": 1024,
      "p": 20990
     }
-   ]
+   ],
+   "img": "https://buraktnb.github.io/tnbutikken/img/iphone18pro.webp"
   },
   {
    "id": "p1",
@@ -59,7 +61,8 @@
      "gb": 512,
      "p": 14490
     }
-   ]
+   ],
+   "img": "https://buraktnb.github.io/tnbutikken/img/17vanlig.webp"
   },
   {
    "id": "p12",
@@ -75,7 +78,8 @@
      "gb": 512,
      "p": 11490
     }
-   ]
+   ],
+   "img": "https://buraktnb.github.io/tnbutikken/img/17e.webp"
   },
   {
    "id": "p13",
@@ -87,7 +91,8 @@
      "gb": 128,
      "p": 9990
     }
-   ]
+   ],
+   "img": "https://buraktnb.github.io/tnbutikken/img/16.webp"
   },
   {
    "id": "p14",
@@ -103,7 +108,8 @@
      "gb": 512,
      "p": 19490
     }
-   ]
+   ],
+   "img": "https://buraktnb.github.io/tnbutikken/img/s26ultra.webp"
   },
   {
    "id": "p15",
@@ -119,7 +125,8 @@
      "gb": 512,
      "p": 14490
     }
-   ]
+   ],
+   "img": "https://buraktnb.github.io/tnbutikken/img/s26.webp"
   },
   {
    "id": "p3",
@@ -151,7 +158,8 @@
      "gb": 512,
      "p": 16490
     }
-   ]
+   ],
+   "img": "https://buraktnb.github.io/tnbutikken/img/flip8.webp"
   },
   {
    "id": "p17",
@@ -167,7 +175,8 @@
      "gb": 256,
      "p": 6490
     }
-   ]
+   ],
+   "img": "https://buraktnb.github.io/tnbutikken/img/a57.webp"
   },
   {
    "id": "p18",
@@ -195,7 +204,8 @@
      "gb": 512,
      "p": 15990
     }
-   ]
+   ],
+   "img": "https://buraktnb.github.io/tnbutikken/img/pixel11pro.webp"
   },
   {
    "id": "p20",
@@ -211,7 +221,8 @@
      "gb": 256,
      "p": 11490
     }
-   ]
+   ],
+   "img": "https://buraktnb.github.io/tnbutikken/img/pixel11vanlig.webp"
   }
  ],
  "camps": [
@@ -297,5 +308,5 @@
    "p": 599
   }
  ],
- "updated": "2026-12-17T14:04:45.709Z"
+ "updated": "2026-12-17T14:16:04.751Z"
 }
