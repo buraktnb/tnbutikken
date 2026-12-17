@@ -166,7 +166,7 @@ code{background:var(--sky);border-radius:6px;padding:1px 6px;font-size:14px}
   </nav>
 </div></header>
 
-<div class="hero band"><div class="wrap"><div class="demo">Eksempelpriser <span>Alle priser, kampanjer og bonuser er oppdiktet for demoen. <span id="src"></span></span></div><div id="herobox"></div></div></div>
+<div class="hero band"><div class="wrap"><div class="demo"><span id="demo-h" style="font-weight:700;color:inherit">Eksempelpriser</span> <span><span id="demo-t">Alle priser, kampanjer og bonuser er oppdiktet for demoen.</span> <span id="src"></span></span></div><div id="herobox"></div></div></div>
 <main class="band"><div class="wrap">
 
 <!-- LAG TILBUD -->
@@ -678,7 +678,7 @@ function route(){
  if(v==="sammenlign")renderCmp();
 }
 addEventListener("hashchange",route);
-function showSrc(){$("src").textContent=cfg.updated?"Sist endret "+new Date(cfg.updated).toLocaleString("nb-NO",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"})+".":"";}
+function showSrc(){if(cfg.kilde){$("demo-h").textContent="Priser";$("demo-t").textContent=cfg.kilde}else{$("demo-h").textContent="Eksempelpriser";$("demo-t").textContent="Alle priser, kampanjer og bonuser er oppdiktet for demoen."}$("src").textContent=cfg.updated?"Sist endret "+new Date(cfg.updated).toLocaleString("nb-NO",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"})+".":"";}
 
 function start(saved){
  if(saved&&typeof saved==="object"&&"phone" in saved)Object.assign(st,saved);

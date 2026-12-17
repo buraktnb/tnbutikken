@@ -1,5 +1,5 @@
 {
- "v": 2,
+ "v": 3,
  "months": [
   24,
   36
@@ -9,226 +9,661 @@
    "id": "p10",
    "brand": "Apple",
    "model": "iPhone 18 Pro Max",
-   "tb": 1000,
+   "tb": 0,
+   "spar": 2690,
    "v": [
     {
      "gb": 256,
      "p": 17990
-    },
-    {
-     "gb": 512,
-     "p": 20490
-    },
-    {
-     "gb": 1024,
-     "p": 22990
     }
    ],
+   "spec": {
+    "skjerm": "6,9 tommer · Super Retina XDR",
+    "cpu": "A20 Pro",
+    "bak": "48 + 48 + 48 MP"
+   },
    "img": "https://buraktnb.github.io/tnbutikken/img/18promax.webp"
   },
   {
    "id": "p11",
    "brand": "Apple",
    "model": "iPhone 18 Pro",
-   "tb": 1000,
+   "tb": 0,
+   "spar": 2690,
    "v": [
     {
      "gb": 256,
      "p": 15990
-    },
-    {
-     "gb": 512,
-     "p": 18490
-    },
-    {
-     "gb": 1024,
-     "p": 20990
     }
    ],
+   "spec": {
+    "skjerm": "6,3 tommer · Super Retina XDR, 120 Hz",
+    "cpu": "A20 Pro",
+    "bak": "48 + 48 + 48 MP"
+   },
    "img": "https://buraktnb.github.io/tnbutikken/img/iphone18pro.webp"
+  },
+  {
+   "id": "t1",
+   "brand": "Apple",
+   "model": "iPhone Duo",
+   "tb": 0,
+   "spar": 2690,
+   "v": [
+    {
+     "gb": 256,
+     "p": 25990
+    }
+   ],
+   "spec": {
+    "skjerm": "7,6 tommer · sammenleggbar Super Retina XDR",
+    "cpu": "A20 Pro",
+    "bak": "48 + 48 MP",
+    "front": "12 MP",
+    "vann": "IP68"
+   },
+   "img": "https://buraktnb.github.io/tnbutikken/img/duo.webp"
+  },
+  {
+   "id": "t2",
+   "brand": "Apple",
+   "model": "iPhone 17 Pro Max",
+   "tb": 0,
+   "spar": 2690,
+   "v": [
+    {
+     "gb": 256,
+     "p": 16290
+    }
+   ],
+   "spec": {
+    "skjerm": "6,9 tommer · Super Retina XDR",
+    "cpu": "A19 Pro",
+    "bak": "48 + 48 + 48 MP",
+    "front": "18 MP"
+   },
+   "img": "https://buraktnb.github.io/tnbutikken/img/17promax.webp"
+  },
+  {
+   "id": "t3",
+   "brand": "Apple",
+   "model": "iPhone 17 Pro",
+   "tb": 0,
+   "spar": 2690,
+   "v": [
+    {
+     "gb": 256,
+     "p": 14290
+    }
+   ],
+   "spec": {
+    "skjerm": "6,3 tommer · Super Retina XDR",
+    "cpu": "A19 Pro",
+    "bak": "48 MP",
+    "front": "18 MP"
+   },
+   "img": "https://buraktnb.github.io/tnbutikken/img/17pro.webp"
   },
   {
    "id": "p1",
    "brand": "Apple",
    "model": "iPhone 17",
-   "tb": 1000,
+   "tb": 0,
+   "spar": 2690,
    "v": [
     {
      "gb": 256,
-     "p": 11990
-    },
-    {
-     "gb": 512,
-     "p": 14490
+     "p": 12490
     }
    ],
+   "spec": {
+    "skjerm": "6,3 tommer · Super Retina XDR",
+    "cpu": "A19",
+    "bak": "48 + 48 MP",
+    "front": "18 MP"
+   },
    "img": "https://buraktnb.github.io/tnbutikken/img/17vanlig.webp"
   },
   {
    "id": "p12",
    "brand": "Apple",
    "model": "iPhone 17e",
-   "tb": 500,
+   "tb": 0,
+   "spar": 2690,
    "v": [
     {
      "gb": 256,
-     "p": 8990
-    },
-    {
-     "gb": 512,
-     "p": 11490
+     "p": 9490
     }
    ],
+   "spec": {
+    "skjerm": "6,1 tommer · Super Retina XDR",
+    "cpu": "A19",
+    "bak": "48 MP"
+   },
    "img": "https://buraktnb.github.io/tnbutikken/img/17e.webp"
   },
   {
    "id": "p13",
    "brand": "Apple",
    "model": "iPhone 16",
-   "tb": 500,
+   "tb": 0,
+   "spar": 2690,
    "v": [
     {
      "gb": 128,
-     "p": 9990
+     "p": 10990
     }
    ],
+   "spec": {
+    "skjerm": "6,1 tommer · Super Retina XDR",
+    "cpu": "A18",
+    "bak": "48 MP"
+   },
    "img": "https://buraktnb.github.io/tnbutikken/img/16.webp"
+  },
+  {
+   "id": "t4",
+   "brand": "Samsung",
+   "model": "Galaxy Z Fold8 Ultra",
+   "tb": 0,
+   "spar": 4790,
+   "v": [
+    {
+     "gb": 256,
+     "p": 25990
+    }
+   ],
+   "spec": {
+    "skjerm": "8 tommer inne, 6,7 tommer ute",
+    "cpu": "Snapdragon 8 Elite Gen 5",
+    "bak": "200 + 50 + 10 MP",
+    "front": "10 MP",
+    "batt": "5 000 mAh",
+    "vekt": "214 g",
+    "vann": "IP48"
+   },
+   "img": "https://buraktnb.github.io/tnbutikken/img/zfold8.webp"
+  },
+  {
+   "id": "t5",
+   "brand": "Samsung",
+   "model": "Galaxy Z Fold8",
+   "tb": 0,
+   "spar": 4790,
+   "v": [
+    {
+     "gb": 256,
+     "p": 23990
+    }
+   ],
+   "spec": {
+    "skjerm": "7,6 tommer inne",
+    "cpu": "Snapdragon 8 Elite",
+    "bak": "50 + 50 MP",
+    "front": "10 MP",
+    "batt": "4 800 mAh",
+    "vekt": "205 g",
+    "vann": "IP48"
+   },
+   "img": "https://buraktnb.github.io/tnbutikken/img/zfold8vanlig.webp"
   },
   {
    "id": "p14",
    "brand": "Samsung",
    "model": "Galaxy S26 Ultra",
-   "tb": 2000,
+   "tb": 0,
+   "spar": 4790,
    "v": [
     {
      "gb": 256,
-     "p": 17990
-    },
-    {
-     "gb": 512,
-     "p": 19490
+     "p": 18990
     }
    ],
+   "spec": {
+    "skjerm": "6,9 tommer",
+    "cpu": "Snapdragon 8 Elite Gen 5",
+    "bak": "200 + 50 MP",
+    "batt": "5 000 mAh",
+    "vann": "IP68"
+   },
    "img": "https://buraktnb.github.io/tnbutikken/img/s26ultra.webp"
   },
   {
-   "id": "p15",
+   "id": "t6",
    "brand": "Samsung",
-   "model": "Galaxy S26",
-   "tb": 2000,
+   "model": "Galaxy S26+",
+   "tb": 0,
+   "spar": 4790,
    "v": [
     {
      "gb": 256,
-     "p": 12990
-    },
-    {
-     "gb": 512,
-     "p": 14490
+     "p": 16490
     }
    ],
-   "img": "https://buraktnb.github.io/tnbutikken/img/s26.webp"
-  },
-  {
-   "id": "p3",
-   "brand": "Samsung",
-   "model": "Galaxy S25",
-   "tb": 1500,
-   "v": [
-    {
-     "gb": 128,
-     "p": 9990
-    },
-    {
-     "gb": 256,
-     "p": 10990
-    }
-   ]
+   "spec": {
+    "skjerm": "6,7 tommer · AMOLED",
+    "cpu": "Exynos 2600",
+    "bak": "50 + 12 MP",
+    "batt": "4 900 mAh",
+    "vann": "IP68"
+   }
   },
   {
    "id": "p16",
    "brand": "Samsung",
    "model": "Galaxy Z Flip8",
-   "tb": 2000,
+   "tb": 0,
+   "spar": 4790,
    "v": [
     {
      "gb": 256,
-     "p": 14990
-    },
-    {
-     "gb": 512,
-     "p": 16490
+     "p": 15490
     }
    ],
+   "spec": {
+    "skjerm": "6,9 tommer inne, 4,1 tommer ute",
+    "cpu": "Exynos 2600",
+    "batt": "4 300 mAh",
+    "vekt": "180 g",
+    "vann": "IP48"
+   },
    "img": "https://buraktnb.github.io/tnbutikken/img/flip8.webp"
+  },
+  {
+   "id": "p15",
+   "brand": "Samsung",
+   "model": "Galaxy S26",
+   "tb": 0,
+   "spar": 4790,
+   "v": [
+    {
+     "gb": 256,
+     "p": 13490
+    }
+   ],
+   "spec": {
+    "skjerm": "6,3 tommer · AMOLED",
+    "cpu": "Exynos 2600",
+    "bak": "50 + 12 MP",
+    "batt": "4 300 mAh",
+    "vann": "IP68"
+   },
+   "img": "https://buraktnb.github.io/tnbutikken/img/s26.webp"
+  },
+  {
+   "id": "t7",
+   "brand": "Samsung",
+   "model": "Galaxy S26 FE",
+   "tb": 0,
+   "spar": 4790,
+   "v": [
+    {
+     "gb": 128,
+     "p": 9490
+    }
+   ],
+   "spec": {
+    "skjerm": "6,7 tommer · FHD+",
+    "cpu": "Exynos 2500",
+    "bak": "50 + 12 + 8 MP",
+    "front": "12 MP",
+    "batt": "4 900 mAh"
+   },
+   "img": "https://buraktnb.github.io/tnbutikken/img/s26fe.webp"
+  },
+  {
+   "id": "t8",
+   "brand": "Samsung",
+   "model": "Galaxy S25 Ultra",
+   "tb": 0,
+   "spar": 0,
+   "v": [
+    {
+     "gb": 256,
+     "p": 17990
+    }
+   ],
+   "spec": {
+    "skjerm": "6,9 tommer · Dynamic AMOLED 2X",
+    "cpu": "Snapdragon 8 Elite",
+    "bak": "200 + 50 + 10 + 10 MP",
+    "front": "12 MP",
+    "batt": "5 000 mAh",
+    "vann": "IP68"
+   }
+  },
+  {
+   "id": "t9",
+   "brand": "Samsung",
+   "model": "Galaxy S25 Edge",
+   "tb": 0,
+   "spar": 0,
+   "v": [
+    {
+     "gb": 512,
+     "p": 17990
+    }
+   ],
+   "spec": {
+    "cpu": "Snapdragon 8 Elite",
+    "bak": "200 MP",
+    "vekt": "163 g",
+    "vann": "IP68"
+   }
+  },
+  {
+   "id": "p3",
+   "brand": "Samsung",
+   "model": "Galaxy S25",
+   "tb": 0,
+   "spar": 0,
+   "v": [
+    {
+     "gb": 128,
+     "p": 11490
+    }
+   ],
+   "spec": {
+    "skjerm": "6,2 tommer · Dynamic AMOLED 2X",
+    "cpu": "Snapdragon 8 Elite",
+    "bak": "50 + 12 MP",
+    "front": "12 MP",
+    "batt": "4 000 mAh",
+    "vann": "IP68"
+   }
+  },
+  {
+   "id": "t10",
+   "brand": "Samsung",
+   "model": "Galaxy S25 FE",
+   "tb": 0,
+   "spar": 0,
+   "v": [
+    {
+     "gb": 128,
+     "p": 8990
+    }
+   ],
+   "spec": {
+    "skjerm": "6,7 tommer · FHD+",
+    "cpu": "Exynos 2400",
+    "bak": "50 + 12 + 8 MP",
+    "front": "12 MP",
+    "batt": "4 900 mAh"
+   }
+  },
+  {
+   "id": "t11",
+   "brand": "Samsung",
+   "model": "Galaxy S24 FE",
+   "tb": 0,
+   "spar": 0,
+   "v": [
+    {
+     "gb": 128,
+     "p": 8990
+    }
+   ],
+   "spec": {
+    "skjerm": "6,7 tommer",
+    "cpu": "Exynos 2400",
+    "bak": "50 + 12 + 8 MP",
+    "batt": "4 700 mAh"
+   }
   },
   {
    "id": "p17",
    "brand": "Samsung",
    "model": "Galaxy A57",
-   "tb": 500,
+   "tb": 0,
+   "spar": 0,
    "v": [
     {
      "gb": 128,
-     "p": 5990
-    },
-    {
-     "gb": 256,
      "p": 6490
     }
    ],
+   "spec": {
+    "skjerm": "6,7 tommer · Super AMOLED+",
+    "cpu": "Exynos 1680",
+    "bak": "50 + 12 + 5 MP",
+    "front": "12 MP",
+    "batt": "5 000 mAh",
+    "vann": "IP68"
+   },
    "img": "https://buraktnb.github.io/tnbutikken/img/a57.webp"
   },
   {
-   "id": "p18",
+   "id": "t12",
    "brand": "Samsung",
-   "model": "Galaxy A37",
+   "model": "Galaxy A27",
    "tb": 0,
+   "spar": 0,
    "v": [
     {
      "gb": 128,
-     "p": 4990
+     "p": 4490
     }
-   ]
+   ],
+   "spec": {
+    "skjerm": "6,7 tommer",
+    "cpu": "Snapdragon 6 Gen 3",
+    "bak": "50 + 5 MP",
+    "front": "12 MP",
+    "batt": "5 000 mAh",
+    "vann": "IP64"
+   }
+  },
+  {
+   "id": "t13",
+   "brand": "Samsung",
+   "model": "Galaxy A18 4G",
+   "tb": 0,
+   "spar": 0,
+   "v": [
+    {
+     "gb": 128,
+     "p": 3290
+    }
+   ],
+   "spec": {
+    "skjerm": "6,7 tommer · FHD+",
+    "cpu": "Exynos 1610",
+    "bak": "50 + 5 + 2 MP",
+    "front": "13 MP",
+    "batt": "5 000 mAh",
+    "vann": "IP64"
+   },
+   "img": "https://buraktnb.github.io/tnbutikken/img/a18.webp"
+  },
+  {
+   "id": "t14",
+   "brand": "Google",
+   "model": "Pixel 11 Pro XL",
+   "tb": 0,
+   "spar": 4000,
+   "v": [
+    {
+     "gb": 256,
+     "p": 16490
+    }
+   ],
+   "spec": {
+    "skjerm": "Super Actua",
+    "cpu": "Tensor G6",
+    "bak": "50 + 48 + 48 MP",
+    "front": "42 MP"
+   },
+   "img": "https://buraktnb.github.io/tnbutikken/img/pixel11proxl.webp"
   },
   {
    "id": "p19",
    "brand": "Google",
    "model": "Pixel 11 Pro",
-   "tb": 1500,
+   "tb": 0,
+   "spar": 4000,
    "v": [
     {
      "gb": 256,
-     "p": 13990
-    },
-    {
-     "gb": 512,
-     "p": 15990
+     "p": 14490
     }
    ],
+   "spec": {
+    "skjerm": "Super Actua",
+    "cpu": "Tensor G6",
+    "bak": "50 + 48 + 48 MP",
+    "front": "42 MP",
+    "vann": "IP68"
+   },
    "img": "https://buraktnb.github.io/tnbutikken/img/pixel11pro.webp"
   },
   {
    "id": "p20",
    "brand": "Google",
    "model": "Pixel 11",
-   "tb": 1500,
+   "tb": 0,
+   "spar": 4000,
+   "v": [
+    {
+     "gb": 256,
+     "p": 11990
+    }
+   ],
+   "spec": {
+    "skjerm": "Actua",
+    "cpu": "Tensor G6",
+    "bak": "48 MP"
+   },
+   "img": "https://buraktnb.github.io/tnbutikken/img/pixel11vanlig.webp"
+  },
+  {
+   "id": "t15",
+   "brand": "Google",
+   "model": "Pixel 10 Pro",
+   "tb": 0,
+   "spar": 0,
    "v": [
     {
      "gb": 128,
-     "p": 10490
-    },
-    {
-     "gb": 256,
-     "p": 11490
+     "p": 13890
     }
    ],
-   "img": "https://buraktnb.github.io/tnbutikken/img/pixel11vanlig.webp"
+   "spec": {
+    "skjerm": "6,3 tommer · Super Actua",
+    "cpu": "Tensor G5",
+    "bak": "50 + 48 + 48 MP",
+    "front": "42 MP",
+    "batt": "4 870 mAh",
+    "vann": "IP68"
+   }
+  },
+  {
+   "id": "t16",
+   "brand": "Google",
+   "model": "Pixel 10",
+   "tb": 0,
+   "spar": 0,
+   "v": [
+    {
+     "gb": 128,
+     "p": 11290
+    }
+   ],
+   "spec": {
+    "skjerm": "6,3 tommer · Actua",
+    "cpu": "Tensor G5",
+    "bak": "48 MP",
+    "front": "10,5 MP",
+    "batt": "4 970 mAh",
+    "vann": "IP68"
+   }
+  },
+  {
+   "id": "t17",
+   "brand": "Motorola",
+   "model": "Signature 27",
+   "tb": 0,
+   "spar": 0,
+   "v": [
+    {
+     "gb": 512,
+     "p": 21490
+    }
+   ],
+   "spec": {
+    "skjerm": "6,78 tommer · AMOLED",
+    "cpu": "Snapdragon 8 Elite Gen 6",
+    "bak": "50 + 50 + 200 MP",
+    "front": "50 MP",
+    "batt": "7 000 mAh",
+    "vann": "IP68"
+   }
+  },
+  {
+   "id": "t18",
+   "brand": "Motorola",
+   "model": "Edge 70 Fusion",
+   "tb": 0,
+   "spar": 0,
+   "v": [
+    {
+     "gb": 256,
+     "p": 4990
+    }
+   ],
+   "spec": {
+    "skjerm": "6,78 tommer · AMOLED",
+    "cpu": "Snapdragon 7s Gen 3",
+    "bak": "50 MP + vidvinkel",
+    "front": "32 MP",
+    "batt": "5 200 mAh",
+    "vann": "IP68/IP69"
+   }
+  },
+  {
+   "id": "t19",
+   "brand": "Fairphone",
+   "model": "Fairphone (Gen. 6)",
+   "tb": 0,
+   "spar": 0,
+   "v": [
+    {
+     "gb": 256,
+     "p": 6890
+    }
+   ],
+   "spec": {
+    "skjerm": "6,3 tommer · OLED",
+    "cpu": "Snapdragon 7s Gen 3",
+    "bak": "50 + 13 MP",
+    "front": "32 MP",
+    "vann": "IP55"
+   }
+  },
+  {
+   "id": "t20",
+   "brand": "Doro",
+   "model": "Aurora A21 4G",
+   "tb": 0,
+   "spar": 0,
+   "v": [
+    {
+     "gb": 64,
+     "p": 3495
+    }
+   ],
+   "spec": {
+    "skjerm": "4,5 tommer · LCD",
+    "bak": "13 MP",
+    "front": "5 MP"
+   }
   }
  ],
  "camps": [
   {
    "id": "c1",
-   "on": true,
+   "on": false,
    "name": "Julegave",
    "ph": "brand:Apple",
    "kr": 0,
@@ -239,7 +674,7 @@
   },
   {
    "id": "c2",
-   "on": true,
+   "on": false,
    "name": "Juleuke",
    "ph": "p14",
    "kr": 0,
@@ -250,7 +685,7 @@
   },
   {
    "id": "c3",
-   "on": true,
+   "on": false,
    "name": "Vinterpris",
    "ph": "p18",
    "kr": 1500,
@@ -261,7 +696,7 @@
   },
   {
    "id": "c4",
-   "on": true,
+   "on": false,
    "name": "Bytt til Pixel",
    "ph": "p19",
    "kr": 0,
@@ -308,5 +743,6 @@
    "p": 599
   }
  ],
- "updated": "2026-12-17T14:16:04.751Z"
+ "updated": "2026-12-17T14:21:13.191Z",
+ "kilde": "Modeller og priser fra telenor.no 17.12.2026. Kampanjer og innbyttebonus legges inn i Admin."
 }
