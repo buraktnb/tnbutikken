@@ -118,6 +118,7 @@ td a{color:var(--blue);font-weight:700;text-decoration:none}
 .pct h3{font-size:20px}
 .ctag{background:var(--sky);color:var(--blue2);font-size:14px;font-weight:700;padding:3px 10px;white-space:nowrap}
 .ctag span{font-weight:400}
+.addons{border:0;padding:0;margin:14px 0 0}.addons legend{font-weight:700;margin-bottom:6px}.ao{display:flex;align-items:center;gap:12px;min-height:44px;flex-wrap:wrap}.ao label{display:flex;align-items:center;gap:8px;font-weight:400;min-width:190px;margin:0}.ao input[type=checkbox]{width:20px;height:20px}.ao input[type=number]{max-width:160px}
 .cdl{font-size:14px;color:var(--muted,#555);white-space:nowrap}
 .chips.sm .chip{min-height:36px;padding:4px 12px;font-size:14px}
 .pp{display:flex;flex-wrap:wrap;gap:6px 26px;align-items:end;margin-top:10px}
@@ -221,7 +222,13 @@ code{background:var(--sky);border-radius:6px;padding:1px 6px;font-size:14px}
           <div><label for="f-cursub">Abonnement i dag <small>kr/md.</small></label><input id="f-cursub" type="number" inputmode="numeric" min="0" placeholder="0"></div>
           <div><label for="f-curphone">Avbetaling mobil i dag <small>kr/md.</small></label><input id="f-curphone" type="number" inputmode="numeric" min="0" placeholder="0"></div>
         </div>
-        <div style="margin-top:14px"><label for="f-plan">Nytt abonnement</label><select id="f-plan"></select></div>
+        <div style="margin-top:14px"><label for="f-newsub">Nytt abonnement <small>kr/md.</small></label><input id="f-newsub" type="number" inputmode="numeric" min="0" placeholder="0"></div>
+        <fieldset class="addons"><legend>Tilleggstjenester <small>kr/md.</small></legend>
+          <div class="ao"><label><input type="checkbox" id="x-ins"> Mobilforsikring</label><input id="f-ins" type="number" inputmode="numeric" min="0" placeholder="kr/md." aria-label="Mobilforsikring kr/md." hidden></div>
+          <div class="ao"><label><input type="checkbox" id="x-sim"> Ekstra SIM-kort</label><input id="f-sim" type="number" inputmode="numeric" min="0" placeholder="kr/md." aria-label="Ekstra SIM-kort kr/md." hidden></div>
+          <div class="ao"><label><input type="checkbox" id="x-ent"> Underholdning</label><input id="f-ent" type="number" inputmode="numeric" min="0" placeholder="kr/md." aria-label="Underholdning kr/md." hidden></div>
+        </fieldset>
+        <p class="note" id="newnote"></p>
       </div>
 
     </div>
@@ -357,14 +364,13 @@ const migrate=d=>{if((d.v|0)<2){d=clone(d);d.phones=clone(DEF.phones);d.camps=cl
 try{const s=ls(LSK);if(s){const l=migrate(JSON.parse(s));if(!DEF.updated||(l.updated||"")>=DEF.updated)cfg=l}}catch(e){}
 
 // ---------- state for the sales flow ----------
-let st={phone:"",gb:0,tradein:"",months:0,cursub:"",curphone:"",plan:""};
+let st={phone:"",gb:0,tradein:"",months:0,cursub:"",curphone:"",newsub:"",ins:"",sim:"",ent:"",xins:false,xsim:false,xent:false};
 function fixState(){
  const c=cfg;
  if(!c.phones.find(p=>p.id===st.phone))st.phone=c.phones[0]?.id||"";
  const ph=c.phones.find(p=>p.id===st.phone);
  if(ph&&!ph.v.find(v=>v.gb===st.gb))st.gb=ph.v[0]?.gb||0;
  if(!c.months.includes(st.months))st.months=c.months[c.months.length-1]||36;
- if(!c.plans.find(p=>p.id===st.plan))st.plan=c.plans[1]?.id||c.plans[0]?.id||"";
 }
 function calc(){
  const c=cfg;
@@ -376,9 +382,9 @@ function calc(){
  const tb=hasTi?tbFor(ph,camps):0;
  const total=Math.max(0,va.p-campSum-ti-tb);
  const m=st.months||36,pm=Math.ceil(total/m);
- const plan=c.plans.find(p=>p.id===st.plan)||{name:"",data:"",p:0};
- const now=num(st.cursub)+num(st.curphone),neu=plan.p+pm;
- return {ph,va,camps,campSum,ti,tb,total,m,pm,plan,now,neu,diff:neu-now,potTb:tbFor(ph,camps)};
+ const sub=num(st.newsub),add=(st.xins?num(st.ins):0)+(st.xsim?num(st.sim):0)+(st.xent?num(st.ent):0);
+ const now=num(st.cursub)+num(st.curphone),neu=sub+add+pm;
+ return {ph,va,camps,campSum,ti,tb,total,m,pm,sub,add,now,neu,diff:neu-now,potTb:tbFor(ph,camps)};
 }
 const gbs=g=>!g?"Standard":g>=1024?(g/1024)+" TB":g+" GB";
 const today=()=>{const d=new Date();d.setHours(0,0,0,0);return d};
@@ -415,8 +421,8 @@ function renderForm(){
  fixState();const c=cfg;
  $("f-phone").innerHTML=c.phones.map(p=>`<option value="${esc(p.id)}">${esc(p.brand+" "+p.model)}</option>`).join("");$("f-phone").value=st.phone;
  $("f-months").innerHTML=c.months.map(m=>`<option value="${m}">${m} måneder</option>`).join("");$("f-months").value=st.months;
- $("f-plan").innerHTML=c.plans.map(p=>`<option value="${esc(p.id)}">${esc(p.name)}, ${esc(p.data)}, ${esc(kr(p.p))}/md.</option>`).join("");$("f-plan").value=st.plan;
- for(const k of["tradein","cursub","curphone"])if($("f-"+k).value!==String(st[k]))$("f-"+k).value=st[k];
+ for(const k of["ins","sim","ent"]){$("x-"+k).checked=!!st["x"+k];$("f-"+k).hidden=!st["x"+k];}
+ for(const k of["tradein","cursub","curphone","newsub","ins","sim","ent"])if($("f-"+k).value!==String(st[k]))$("f-"+k).value=st[k];
  renderGb();update();
 }
 function renderGb(){
@@ -435,6 +441,7 @@ function update(){
  $("o-total").textContent=kr(r.total);
  $("o-mlab").firstChild.textContent="Mobil per md. i "+r.m+" md.";
  $("o-pm").textContent=kr(r.pm);
+ $("newnote").textContent=r.add||r.sub?"Ny månedspris: abonnement "+kr(r.sub)+(r.add?" + tillegg "+kr(r.add):"")+" + mobil "+kr(r.pm)+" = "+kr(r.neu)+".":"";
  const mx=Math.max(r.now,r.neu,1);
  $("bars").innerHTML=[["I dag",r.now,""],["Nytt tilbud",r.neu,"new"]].map(([a,v,c])=>`<div class="bar ${c}"><span>${a}</span><span><i style="width:${Math.max(2,v/mx*100)}%"></i></span><b>${v?kr(v):"–"}</b></div>`).join("");
  const vd=$("verdict");
@@ -445,13 +452,14 @@ function update(){
  window.claude?.hot?.snapshot?.(()=>st);
 }
 // events
-const fmap={"f-phone":"phone","f-months":"months","f-plan":"plan","f-tradein":"tradein","f-cursub":"cursub","f-curphone":"curphone"};
+const fmap={"f-phone":"phone","f-months":"months","f-newsub":"newsub","f-ins":"ins","f-sim":"sim","f-ent":"ent","f-tradein":"tradein","f-cursub":"cursub","f-curphone":"curphone"};
+document.addEventListener("change",e=>{const m=/^x-(ins|sim|ent)$/.exec(e.target.id);if(!m)return;const k=m[1];st["x"+k]=e.target.checked;$("f-"+k).hidden=!e.target.checked;if(e.target.checked)$("f-"+k).focus();update();});
 document.addEventListener("input",e=>{const k=fmap[e.target.id];if(!k)return;
  st[k]=k==="months"?+e.target.value:e.target.value;
  if(k==="phone"){fixState();renderGb();}
  update();});
 $("f-gb").addEventListener("click",e=>{const b=e.target.closest("[data-gb]");if(!b)return;st.gb=+b.dataset.gb;renderGb();update();});
-$("reset").addEventListener("click",()=>{Object.assign(st,{tradein:"",cursub:"",curphone:""});renderForm();$("f-phone").focus();});
+$("reset").addEventListener("click",()=>{Object.assign(st,{tradein:"",cursub:"",curphone:"",newsub:"",ins:"",sim:"",ent:"",xins:false,xsim:false,xent:false});renderForm();$("f-phone").focus();});
 
 // ---------- prisoversikt ----------
 let pv={ft:"all",brand:"all",split:+(ls("tnbutikken.split")||0),sel:{},open:{}};
