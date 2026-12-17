@@ -944,7 +944,7 @@
   {
    "id": "k1",
    "on": true,
-   "name": "Telenor-rabatt Apple",
+   "name": "«Spar» på iPhone",
    "ph": "p10,p11,t1,t2,t3,p1,p12,p13,t23",
    "kr": 2690,
    "inc": true,
@@ -952,27 +952,27 @@
    "giftVal": 0,
    "tb": 0,
    "until": "",
-   "note": "Hva rabatten er regnet fra, står ikke på telenor.no.",
+   "note": "Telenor.no viser «Spar 2 690» uten å si om det er rabatt eller noe som følger med.",
    "uk": true
   },
   {
    "id": "k2",
    "on": true,
-   "name": "Telenor-rabatt Samsung",
+   "name": "Galaxy Watch følger med",
    "ph": "t4,t5,p14,t6,p16,p15,t7",
-   "kr": 4790,
-   "inc": true,
-   "gift": "",
-   "giftVal": 0,
+   "kr": 0,
+   "inc": false,
+   "gift": "Galaxy Watch",
+   "giftVal": 4790,
    "tb": 0,
    "until": "",
-   "note": "Hva rabatten er regnet fra, står ikke på telenor.no.",
-   "uk": true
+   "note": "Telenor.no viser «Spar 4 790» på disse modellene. Det er klokka som følger med, ikke en rabatt på mobilen.",
+   "uk": false
   },
   {
    "id": "k3",
    "on": true,
-   "name": "Telenor-rabatt Pixel 11",
+   "name": "«Spar» på Pixel 11",
    "ph": "t14,p19,p20",
    "kr": 4000,
    "inc": true,
@@ -980,13 +980,13 @@
    "giftVal": 0,
    "tb": 0,
    "until": "",
-   "note": "Hva rabatten er regnet fra, står ikke på telenor.no.",
+   "note": "Telenor.no viser «Spar 4 000» uten å si om det er rabatt eller noe som følger med.",
    "uk": true
   },
   {
    "id": "k4",
    "on": true,
-   "name": "Telenor-rabatt Pixel 10a",
+   "name": "«Spar» på Pixel 10a",
    "ph": "t22",
    "kr": 2000,
    "inc": true,
@@ -994,7 +994,7 @@
    "giftVal": 0,
    "tb": 0,
    "until": "",
-   "note": "Hva rabatten er regnet fra, står ikke på telenor.no.",
+   "note": "Telenor.no viser «Spar 2 000» uten å si om det er rabatt eller noe som følger med.",
    "uk": true
   },
   {
@@ -1094,6 +1094,6 @@
    "p": 599
   }
  ],
- "updated": "2026-12-17T15:02:21.724607+00:00",
+ "updated": "2026-12-17T15:11:17.296061+00:00",
  "kilde": "Modeller, priser og kampanjer fra telenor.no 17.12.2026. Innbyttebonus legges inn i Admin."
 }
