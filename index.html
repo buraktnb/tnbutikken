@@ -36,6 +36,9 @@ main{padding-block:28px 56px}
 .lead p{margin:12px 0 0;color:var(--ink);max-width:56ch;font-size:18px}
 .grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:28px;align-items:start}
 @media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}.g3 .step{margin-bottom:14px;padding:18px 20px}.g3 .step h2{margin-bottom:12px}.g3 .row{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}.g3 .ao label{min-width:150px}
+@media(max-width:1100px){.g3{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}.g3>div:nth-child(2){grid-column:1}.g3>aside{grid-column:2;grid-row:1/span 2}}
+@media(max-width:860px){.g3{grid-template-columns:minmax(0,1fr)}.g3>div:nth-child(2),.g3>aside{grid-column:auto;grid-row:auto}}
 .step{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:22px clamp(16px,3vw,28px) 24px;margin-bottom:18px}
 .step h2{display:flex;gap:12px;align-items:center;margin-bottom:16px}
 .step h2 span{font:700 15px/1 "Telenor Evolution",sans-serif;background:var(--sky);color:var(--blue2);border-radius:50%;width:32px;height:32px;display:inline-grid;place-items:center;flex:none}
@@ -201,7 +204,7 @@ code{background:var(--sky);border-radius:6px;padding:1px 6px;font-size:14px}
     <div><h1>Nytt tilbud til kunden</h1><p>Velg mobil, regn ut innbytte og vis kunden hva de betaler i dag mot hva de får nå.</p></div>
     <button class="btn alt" id="reset" type="button">Ny kunde</button>
   </div>
-  <div class="grid">
+  <div class="grid g3">
     <div>
       <div class="step"><h2><span>1</span>Hvilken mobil vil kunden ha?</h2>
         <div><label for="f-phone">Ny mobil</label><select id="f-phone"></select></div>
@@ -216,7 +219,8 @@ code{background:var(--sky);border-radius:6px;padding:1px 6px;font-size:14px}
         </div>
         <p class="note" id="bonusnote"></p>
       </div>
-
+    </div>
+    <div>
       <div class="step"><h2><span>3</span>Hva betaler kunden i dag?</h2>
         <div class="row">
           <div><label for="f-cursub">Abonnement i dag <small>kr/md.</small></label><input id="f-cursub" type="number" inputmode="numeric" min="0" placeholder="0"></div>
