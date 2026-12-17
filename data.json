@@ -972,29 +972,29 @@
   {
    "id": "k3",
    "on": true,
-   "name": "«Spar» på Pixel 11",
+   "name": "Innbyttebonus Pixel 11",
    "ph": "t14,p19,p20",
-   "kr": 4000,
-   "inc": true,
+   "kr": 0,
+   "inc": false,
    "gift": "",
    "giftVal": 0,
-   "tb": 0,
-   "until": "",
-   "note": "Telenor.no viser «Spar 4 000» uten å si om det er rabatt eller noe som følger med.",
-   "uk": true
+   "tb": 4000,
+   "until": "2026-12-27",
+   "note": "Kommer i tillegg til verdien på mobilen kunden bytter inn. Krever Telenor privat mobilabonnement (ingen binding). Innbyttemobilen må være en smarttelefon verdt minst 200 kr. Ved Klikk & Hent: hentes og betales senest 26.12.",
+   "uk": false
   },
   {
    "id": "k4",
    "on": true,
-   "name": "«Spar» på Pixel 10a",
+   "name": "Innbyttebonus Pixel 10a",
    "ph": "t22",
-   "kr": 2000,
-   "inc": true,
+   "kr": 0,
+   "inc": false,
    "gift": "",
    "giftVal": 0,
-   "tb": 0,
+   "tb": 2000,
    "until": "",
-   "note": "Telenor.no viser «Spar 2 000» uten å si om det er rabatt eller noe som følger med.",
+   "note": "Telenor.no viser «Spar 2 000». Trolig innbyttebonus som på Pixel 11 – sjekk vilkår og sluttdato på merket.",
    "uk": true
   },
   {
@@ -1094,6 +1094,6 @@
    "p": 599
   }
  ],
- "updated": "2026-12-17T15:13:23.479943+00:00",
+ "updated": "2026-12-17T15:15:21.869048+00:00",
  "kilde": "Modeller, priser og kampanjer fra telenor.no 17.12.2026. Innbyttebonus legges inn i Admin."
 }
