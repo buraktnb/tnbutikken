@@ -118,6 +118,7 @@ td a{color:var(--blue);font-weight:700;text-decoration:none}
 .pct h3{font-size:20px}
 .ctag{background:var(--sky);color:var(--blue2);font-size:14px;font-weight:700;padding:3px 10px;white-space:nowrap}
 .ctag span{font-weight:400}
+.cdl{font-size:14px;color:var(--muted,#555);white-space:nowrap}
 .chips.sm .chip{min-height:36px;padding:4px 12px;font-size:14px}
 .pp{display:flex;flex-wrap:wrap;gap:6px 26px;align-items:end;margin-top:10px}
 .pp strong{display:block;font-size:24px;font-weight:700;line-height:1.1;white-space:nowrap}
@@ -467,7 +468,7 @@ function renderPrices(){
   const gb=p.v.find(v=>v.gb===pv.sel[p.id])?pv.sel[p.id]:p.v[0].gb,va=p.v.find(v=>v.gb===gb);
   const price=Math.max(0,va.p-cs),pm=Math.ceil(price/m);
   const ends=camps.map(daysLeft).filter(x=>x!=null),soon=ends.length?Math.min(...ends):null;
-  const tag=camps.length?`<span class="ctag">Kampanje${soon!=null?` <span>· ${dl(soon)}</span>`:""}</span>`:"";
+  const tag=soon!=null?`<span class="cdl">${dl(soon)}</span>`:"";
   const strip=camps.length?`<div class="strip"><div>${camps.map(k=>`<div><b>${esc(k.gift?"Får med: "+k.gift:k.name)}</b>${k.gift&&num(k.giftVal)?` <small>verdi ${esc(kr(k.giftVal))}</small>`:""}${num(k.kr)?` <small>${esc(kr(k.kr))} ${k.inc?"spart, allerede i prisen":"i rabatt"}</small>`:""}${num(k.tb)?` <small>+ innbyttebonus ${esc(kr(k.tb))}</small>`:""}${k.note?`<br><small>${esc(k.note)}</small>`:""}${k.uk?` <span class="uk">Betingelse uklar</span>`:""}</div>`).join("")}</div><small>${camps.filter(k=>k.until).map(k=>"til og med "+esc(shortDate(k.until))+" · "+dl(daysLeft(k))).join("<br>")}</small></div>`:"";
   const det=pv.open[p.id]?`<div class="det"><div class="scroll"><table><thead><tr><th>Lagring</th><th class="num">Pris</th>${c.months.map(x=>`<th class="num">${x} md.</th>`).join("")}</tr></thead><tbody>${p.v.map(v=>{const pr=Math.max(0,v.p-cs);return `<tr><td>${gbs(v.gb)}</td><td class="num">${esc(kr(pr))}</td>${c.months.map(x=>`<td class="num">${esc(kr(Math.ceil(pr/x)))}/md.</td>`).join("")}</tr>`}).join("")}</tbody></table></div>${tb?`<p>Med innbytte trekkes i tillegg fra: innbyttebonus <b>${esc(kr(tb))}</b>.</p>`:""}</div>`:"";
   return `<li class="pc"><div class="pcm"><div class="pic">${picHtml(p)}</div><div><div class="pct"><h3>${esc(p.brand+" "+p.model)}</h3>${fis(pTypes(camps),1)}${tag}</div><div class="chips sm" role="group" aria-label="Lagring">${p.v.map(v=>`<button type="button" class="chip" data-card="${esc(p.id)}" data-cgb="${v.gb}" aria-pressed="${v.gb===gb}">${gbs(v.gb)}</button>`).join("")}</div><div class="pp"><div><strong>${esc(kr(price))}</strong><span>Fullpris${cs?`<s>${esc(kr(va.p))}</s>`:""}</span></div><div><strong>${esc(kr(pm))}/md.</strong><span>i ${m} md.</span></div>${sv?`<em>Spar ${esc(kr(sv))}</em>`:""}</div></div><div class="pca"><button type="button" class="btn sm" data-offer="${esc(p.id)}" data-ogb="${gb}">Lag tilbud</button><button type="button" class="btn alt sm" data-cmp="${esc(p.id)}" data-cgb2="${gb}">Sammenlign</button><button type="button" class="btn alt sm" data-det="${esc(p.id)}" aria-expanded="${!!pv.open[p.id]}">${pv.open[p.id]?"Skjul detaljer":"Vis detaljer"}</button></div></div>${strip}${det}</li>`;
