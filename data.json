@@ -1,0 +1,301 @@
+{
+ "v": 2,
+ "months": [
+  24,
+  36
+ ],
+ "phones": [
+  {
+   "id": "p10",
+   "brand": "Apple",
+   "model": "iPhone 18 Pro Max",
+   "tb": 1000,
+   "v": [
+    {
+     "gb": 256,
+     "p": 17990
+    },
+    {
+     "gb": 512,
+     "p": 20490
+    },
+    {
+     "gb": 1024,
+     "p": 22990
+    }
+   ]
+  },
+  {
+   "id": "p11",
+   "brand": "Apple",
+   "model": "iPhone 18 Pro",
+   "tb": 1000,
+   "v": [
+    {
+     "gb": 256,
+     "p": 15990
+    },
+    {
+     "gb": 512,
+     "p": 18490
+    },
+    {
+     "gb": 1024,
+     "p": 20990
+    }
+   ]
+  },
+  {
+   "id": "p1",
+   "brand": "Apple",
+   "model": "iPhone 17",
+   "tb": 1000,
+   "v": [
+    {
+     "gb": 256,
+     "p": 11990
+    },
+    {
+     "gb": 512,
+     "p": 14490
+    }
+   ]
+  },
+  {
+   "id": "p12",
+   "brand": "Apple",
+   "model": "iPhone 17e",
+   "tb": 500,
+   "v": [
+    {
+     "gb": 256,
+     "p": 8990
+    },
+    {
+     "gb": 512,
+     "p": 11490
+    }
+   ]
+  },
+  {
+   "id": "p13",
+   "brand": "Apple",
+   "model": "iPhone 16",
+   "tb": 500,
+   "v": [
+    {
+     "gb": 128,
+     "p": 9990
+    }
+   ]
+  },
+  {
+   "id": "p14",
+   "brand": "Samsung",
+   "model": "Galaxy S26 Ultra",
+   "tb": 2000,
+   "v": [
+    {
+     "gb": 256,
+     "p": 17990
+    },
+    {
+     "gb": 512,
+     "p": 19490
+    }
+   ]
+  },
+  {
+   "id": "p15",
+   "brand": "Samsung",
+   "model": "Galaxy S26",
+   "tb": 2000,
+   "v": [
+    {
+     "gb": 256,
+     "p": 12990
+    },
+    {
+     "gb": 512,
+     "p": 14490
+    }
+   ]
+  },
+  {
+   "id": "p3",
+   "brand": "Samsung",
+   "model": "Galaxy S25",
+   "tb": 1500,
+   "v": [
+    {
+     "gb": 128,
+     "p": 9990
+    },
+    {
+     "gb": 256,
+     "p": 10990
+    }
+   ]
+  },
+  {
+   "id": "p16",
+   "brand": "Samsung",
+   "model": "Galaxy Z Flip8",
+   "tb": 2000,
+   "v": [
+    {
+     "gb": 256,
+     "p": 14990
+    },
+    {
+     "gb": 512,
+     "p": 16490
+    }
+   ]
+  },
+  {
+   "id": "p17",
+   "brand": "Samsung",
+   "model": "Galaxy A57",
+   "tb": 500,
+   "v": [
+    {
+     "gb": 128,
+     "p": 5990
+    },
+    {
+     "gb": 256,
+     "p": 6490
+    }
+   ]
+  },
+  {
+   "id": "p18",
+   "brand": "Samsung",
+   "model": "Galaxy A37",
+   "tb": 0,
+   "v": [
+    {
+     "gb": 128,
+     "p": 4990
+    }
+   ]
+  },
+  {
+   "id": "p19",
+   "brand": "Google",
+   "model": "Pixel 11 Pro",
+   "tb": 1500,
+   "v": [
+    {
+     "gb": 256,
+     "p": 13990
+    },
+    {
+     "gb": 512,
+     "p": 15990
+    }
+   ]
+  },
+  {
+   "id": "p20",
+   "brand": "Google",
+   "model": "Pixel 11",
+   "tb": 1500,
+   "v": [
+    {
+     "gb": 128,
+     "p": 10490
+    },
+    {
+     "gb": 256,
+     "p": 11490
+    }
+   ]
+  }
+ ],
+ "camps": [
+  {
+   "id": "c1",
+   "on": true,
+   "name": "Julegave",
+   "ph": "brand:Apple",
+   "kr": 0,
+   "gift": "Trådløse ørepropper",
+   "giftVal": 2490,
+   "tb": 1000,
+   "until": "2027-01-03"
+  },
+  {
+   "id": "c2",
+   "on": true,
+   "name": "Juleuke",
+   "ph": "p14",
+   "kr": 0,
+   "gift": "Smartklokke",
+   "giftVal": 3990,
+   "tb": 0,
+   "until": "2026-12-24"
+  },
+  {
+   "id": "c3",
+   "on": true,
+   "name": "Vinterpris",
+   "ph": "p18",
+   "kr": 1500,
+   "gift": "",
+   "giftVal": 0,
+   "tb": 0,
+   "until": "2027-01-17"
+  },
+  {
+   "id": "c4",
+   "on": true,
+   "name": "Bytt til Pixel",
+   "ph": "p19",
+   "kr": 0,
+   "gift": "",
+   "giftVal": 0,
+   "tb": 2000,
+   "until": "2026-12-31"
+  },
+  {
+   "id": "c5",
+   "on": false,
+   "name": "Pro-uke",
+   "ph": "p11",
+   "kr": 1500,
+   "gift": "",
+   "giftVal": 0,
+   "tb": 0,
+   "until": ""
+  }
+ ],
+ "plans": [
+  {
+   "id": "a1",
+   "name": "Mobil Basis",
+   "data": "5 GB",
+   "p": 299
+  },
+  {
+   "id": "a2",
+   "name": "Mobil Pluss",
+   "data": "20 GB",
+   "p": 399
+  },
+  {
+   "id": "a3",
+   "name": "Mobil Fri",
+   "data": "Fri data",
+   "p": 499
+  },
+  {
+   "id": "a4",
+   "name": "Mobil Fri Max",
+   "data": "Fri data, 5G maks",
+   "p": 599
+  }
+ ],
+ "updated": "2026-12-17T14:04:45.709Z"
+}
